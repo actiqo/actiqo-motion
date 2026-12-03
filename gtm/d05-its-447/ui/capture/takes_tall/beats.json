@@ -1,0 +1,50 @@
+{
+ "viewport": "432x936 @2.5 = 1080x2340",
+ "source": "actiqo@8b4a7a4f0 (4.0.1)",
+ "tz": {
+  "afternoon": "America/Los_Angeles",
+  "evening": "America/Noronha"
+ },
+ "beats": {
+  "home": {
+   "home": 0.601,
+   "scrollWeek": 5.791,
+   "week": 6.9,
+   "top": 12.033,
+   "end": 13.533
+  },
+  "gameplan": {
+   "gpBefore": 0.6,
+   "assignTap": 4.722,
+   "picker": 4.779,
+   "jordan": 6.731,
+   "saveTap": 8.099,
+   "gpAfter": 15.421,
+   "prep": 19.77,
+   "packed:Water bottle": 22.116,
+   "packed:Shin guards": 23.098,
+   "packed:Orange slices": 24.082,
+   "assignments": 27.363,
+   "gpFinal": 30.694,
+   "end": 34.309
+  },
+  "checkin": {
+   "activity": 0.6,
+   "ciTap": 3.358,
+   "sheet": 3.369,
+   "attended": 5.337,
+   "lovedIt": 6.482,
+   "high": 7.415,
+   "saveTap": 9.018,
+   "end": 13.144
+  },
+  "insights": {
+   "read": 0.601,
+   "more": 6.863,
+   "costs": 14.045,
+   "costsTime": 19.279,
+   "byActivity": 24.012,
+   "end": 27.633
+  }
+ }
+}

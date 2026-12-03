@@ -41,3 +41,38 @@ Stills: `capture/mobile/` (19 × 1080×1920), `capture/desktop/` (8 × 2880×180
 
 ## ⚠️ Product bug found (4.0.1) — for the product team, not filmed
 Saving a Check-In from **Home → "Check-Ins to log"** for a session that hasn't been materialized yet fails: the client posts `event_id: "recurring-<activity_id>-<date>"` to `/rest/v1/checkins` → **400 `22P02 invalid input syntax for type uuid`**, and the sheet shows **Retry**. The Insights and activity-detail paths work (they materialize the occurrence first). Reproduced twice (Dance Class, Thu Dec 3, household tz Europe/Athens); `client_errors` scope `dashboard.addCheckin`. The tz switch may be what left the occurrence unmaterialized, but any unmaterialized past session should hit the same path. The film uses the working activity-detail path.
+
+---
+
+## Recapture 2 — tall phone viewport (2026-12-03, owner-authorized "recapture the actual app at the correct viewport dimensions")
+**Why:** the P2 takes were recorded at 432×768 (9:16). The phones in the hand plates have ~9:19.5 screens, so the 9:16 capture left a blank band at the top of the phone. Recapture 2 records the same four takes at **432×936 CSS @ DPR 2.5 → 1080×2340** (≈ iPhone Pro Max 430×932 proportions). Full interface on every frame: app header at top, tab bar at bottom, nothing stretched or cropped.
+
+| | |
+|---|---|
+| Source | Same commit: `actiqo/actiqo@8b4a7a4f05430bad1e729268217f8bf23d4b9e26` (4.0.1), `git archive` → mode-700 scratch runtime, `npm ci --ignore-scripts`, `next build` + `next start -H 127.0.0.1` (loopback only). Not App Store marketing images: every frame is the real app UI. No OS status bar is drawn. |
+| Env / DB | Same QA-only env and `qasql.sh` guard as P2 (QA ref only; no production values). |
+| Recorder | `d05lib.mjs` viewport `'mobile-tall'`; `d05-record.mjs` with `D05_VP=mobile-tall` (Xvfb 1280×2400, x11grab 1080×2340 30 fps lossless → H.264 CRF 16). The insights take adds a hold on the Costs & Time card (`costsTime`). |
+| Fixture | Same shape as P2 (new synthetic auth users and passwords). Through the real UI: Dec 1 Soccer Check-In (Loved it / High), leave times 4:30 / 4:50 PM (fixed), prep lists, dues $75 / $110 (`change_activity_fee`), expenses New cleats $48 / Leotard $36. Seeded Nov 17–26 history cloned from the real Dec 1 rows (as P2). |
+| Household clock | Afternoon takes: `America/Los_Angeles` (≈ 2:37 PM Thu Dec 3; same afternoon state as P2's Noronha). Evening takes: `America/Noronha` (≈ 8:40 PM Thu Dec 3, after the session; same state as P2's Athens). Not visible on screen beyond "Now 2:37 PM". |
+| Reads shown | Real engine output, unedited: "Nora's been on a run with Soccer Practice — 6 of the last 7 felt good." Costs $269 (Dues $185 · Expenses $84), Time ≈ 31.5 h · 28 sessions. |
+
+### Takes (`capture/takes_tall/`, 1080×2340, 30 fps, H.264 CRF 16; beats in `beats.json`)
+| Take | Dur | Beats (s) |
+|---|---|---|
+| `d05_ui_home_tall.mp4` | 13.53 | home 0.60 · scrollWeek 5.79 · week 6.90 · top 12.03 |
+| `d05_ui_gameplan_tall.mp4` | 34.53 | gpBefore 0.60 · assignTap 4.72 · picker 4.78 · jordan 6.73 · saveTap 8.10 · gpAfter 15.42 · prep 19.77 · packed 22.12 / 23.10 / 24.08 · assignments 27.36 · gpFinal 30.69 |
+| `d05_ui_checkin_tall.mp4` | 13.53 | activity 0.60 · sheet 3.37 · attended 5.34 · lovedIt 6.48 · high 7.42 · saveTap 9.02 → "Check-In saved" |
+| `d05_ui_insights_tall.mp4` | 28.03 | read 0.60 · more 6.86 · costs 14.05 · costsTime 19.28 · byActivity 24.01 |
+
+Stills: `capture/mobile_tall/` (19 × 1080×2340). P2 files (`capture/takes`, `capture/mobile`) are unchanged.
+
+**Deviations from P2:**
+- The Assignments-tab tap didn't switch tabs in the tall run, so `d05_m_assignments.png` is the same frame as `d05_m_prep_done.png`, and the 27.36 s beat shows Prep list. This is spare footage only (`sel06_assignments_return`), not in the cut.
+- The app assigned child colours the other way round from P2 (Nora = purple, Ellie = teal). It is consistent across all four tall takes and is real app output.
+- The evening Home still was not re-taken; it was a spare.
+
+**Security / teardown:**
+- Exposure scan: every session (check-in log, setup, dues, expenses, 4 takes) had **0** service-role/secret hits and **0** production-ref hits. Only `www.clarity.ms` was blocked.
+- Fixture deleted: 32 rows (FK-ordered passes). The `legal_acceptances` / `legal_receipt_redemptions` rows (RESTRICT) were cleared through the GoTrue account-deletion path. Both auth users deleted (200).
+- **Verified: 0 auth users, 0 public users, 0 rows referencing D05 in any public base table.** D04 fixture unchanged (activities / families / children / user = 1/1/1/1 before and after).
+- Server stopped. Runtime deleted (app copy, `.env.local`, creds, logs).

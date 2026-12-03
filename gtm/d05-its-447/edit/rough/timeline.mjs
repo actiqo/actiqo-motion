@@ -146,7 +146,7 @@ SFX.push({ id: 'saved_cue', at: r3(T.end + 0.05) });
 const KEYOF = Object.fromEntries(Object.entries(VOF).map(([k, f]) => [f, k]));
 for (const v of V) {
   const who = v.id[0] === 'L' ? 'alex' : v.id === 'J' ? 'jordan' : 'narr';
-  if (!['v2', 'v3'].includes(process.env.TREAT) || v.cap.length <= 38) { CAP.push({ t0: v.at, t1: v.end, txt: v.cap, speaker: who }); continue; }
+  if (!['v2', 'v3', 'v4'].includes(process.env.TREAT) || v.cap.length <= 38) { CAP.push({ t0: v.at, t1: v.end, txt: v.cap, speaker: who }); continue; }
   const chs = W[KEYOF[v.file]].filter((c) => c.s >= v.src[0] - 0.001 && c.e <= v.src[1] + 0.001);
   const LIM = process.env.ASPECT === '9x16' ? 34 : 60;
   const prot = v.cap.replace(/(\w+), (\w+ and \w+)/g, '$1\u2063 $2'); // keep lists like "time, money and energy" together
@@ -161,6 +161,15 @@ for (const v of V) {
   out.forEach((o, i) => { o.t1 = i === out.length - 1 ? v.end : r3(out[i + 1].t0 - 0.02); CAP.push({ ...o, speaker: who }); });
 }
 
+// v4: real UI from the tall recapture (432×936 @2.5 → 1080×2340, ui/film_selects_tall). Same action marks; in-points re-anchored to the
+// recorded beats (ui/capture/takes_tall/beats.json): "Pickup assigned" arrived 1.05 s later (save latency); costs starts 1 s before the
+// app's own scroll to the Time card (scroll 4.07–5.07 s into the select). TALL=0 = legacy 1080×1920 selects.
+if (process.env.TREAT === 'v4' && process.env.TALL !== '0') for (const s of SH) if (s.kind === 'ui' || s.kind === 'uistill') {
+  s.src = s.src.replace(/\.(mp4|png)$/, '_tall.$1');
+  if (s.id === 'assigned') s.ms = r3(s.ms + 1.047);
+  if (s.id === 'costs') s.ms = 3.07;
+  if (s.id === 'checkin') s.ms = r3(Math.min(s.ms, 5.6 - (s.t1 - s.t0))); // end before the real "Saving…" state (5.65 s); the saved confirmation follows as its real still
+}
 export const DUR = T.dur; export const TIMES = T; export const VOICE = V; export const SHOTS = SH; export const CAPS = CAP; export const HEADS = HEAD; export const CUES = SFX;
 // Alternative 9:16 hooks ($0: text over the same S1 frame; dialogue unchanged). A = dialogue cold open (no extra text).
 export const HOOKS = {

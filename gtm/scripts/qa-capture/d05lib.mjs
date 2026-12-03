@@ -18,12 +18,13 @@ export const gp = (activity, date = today()) => `/dashboard/game-plan?activity=$
 const creds = () => readFileSync(`${RT}/creds.env`, 'utf8');
 export const log = (...a) => console.log(new Date().toISOString().slice(11, 23), ...a);
 
-/** viewport: 'mobile' (432×768 @2.5 → 1080×1920) or 'desktop' (1440×900 @2 → 2880×1800). */
+/** viewport: 'mobile' (432×768 @2.5 → 1080×1920), 'mobile-tall' (432×936 @2.5 → 1080×2340, ≈ iPhone Pro Max 430×932 proportions; D05 recapture 2)
+ *  or 'desktop' (1440×900 @2 → 2880×1800). */
 export async function session({ viewport = 'mobile', headed = false, out = `${RT}/out`, recordVideo = false } = {}) {
   mkdirSync(out, { recursive: true });
   process.env.D01_SCAN_SECRETS = process.env.D05_SCAN_SECRETS ?? '';
-  const mobile = viewport === 'mobile';
-  const vp = mobile ? { width: 432, height: 768 } : { width: 1440, height: 900 }; const dsf = mobile ? 2.5 : 2;
+  const mobile = viewport === 'mobile' || viewport === 'mobile-tall';
+  const vp = viewport === 'mobile-tall' ? { width: 432, height: 936 } : mobile ? { width: 432, height: 768 } : { width: 1440, height: 900 }; const dsf = mobile ? 2.5 : 2;
   const DISPLAY = process.env.DISPLAY ?? ':99';
   const browser = await chromium.launch({ headless: !headed, executablePath: '/usr/bin/google-chrome', ...(headed ? { env: { ...process.env, DISPLAY } } : {}),
     args: ['--no-sandbox', '--disable-dev-shm-usage', '--disable-extensions', '--disable-background-networking', '--disable-component-update', '--hide-scrollbars',

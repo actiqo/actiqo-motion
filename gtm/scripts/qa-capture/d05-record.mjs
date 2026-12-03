@@ -5,7 +5,8 @@ import { spawn } from 'node:child_process';
 import { writeFileSync, rmSync, mkdirSync } from 'node:fs';
 import { session, IDS, gp, log, TZ } from './d05lib.mjs';
 
-const OUT = `${process.env.D05_RUNTIME}/takes`; mkdirSync(OUT, { recursive: true });
+const VP = process.env.D05_VP ?? 'mobile'; const TALL = VP === 'mobile-tall'; const VH = TALL ? 936 : 768, PH = TALL ? 2340 : 1920; // D05_VP=mobile-tall → 1080×2340
+const OUT = `${process.env.D05_RUNTIME}/takes${TALL ? '_tall' : ''}`; mkdirSync(OUT, { recursive: true });
 const TAKES = (process.env.TAKES ?? 'home,gameplan,checkin,insights,desktop').split(',');
 const DISPLAY = process.env.DISPLAY ?? ':99';
 const beats = {};
@@ -25,16 +26,16 @@ async function smoothTo(page, text, ms = 1100, top = false) {
 }
 
 async function mobileTake(name, prepare, act) {
-  const s = await session({ viewport: 'mobile', headed: true, out: OUT });
+  const s = await session({ viewport: VP, headed: true, out: OUT });
   const p = s.page;
   const c = await s.ctx.newCDPSession(p); const { windowId } = await c.send('Browser.getWindowForTarget');
   await c.send('Browser.setWindowBounds', { windowId, bounds: { windowState: 'fullscreen' } }); await p.waitForTimeout(800);
   const v = await p.evaluate(() => ({ ow: outerWidth, oh: outerHeight, dpr: devicePixelRatio }));
-  if (v.ow !== 432 || v.oh !== 768 || v.dpr !== 2.5) { log('ABORT viewport', JSON.stringify(v)); await s.browser.close(); process.exit(2); }
+  if (v.ow !== 432 || v.oh !== VH || v.dpr !== 2.5) { log('ABORT viewport', JSON.stringify(v)); await s.browser.close(); process.exit(2); }
   await s.login('/dashboard');
   await prepare(p); await p.waitForTimeout(2500);
   const file = `${OUT}/d05_${name}_source.mkv`; rmSync(file, { force: true });
-  const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'x11grab', '-draw_mouse', '0', '-framerate', '30', '-video_size', '1080x1920', '-i', `${DISPLAY}.0+0,0`,
+  const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'x11grab', '-draw_mouse', '0', '-framerate', '30', '-video_size', `1080x${PH}`, '-i', `${DISPLAY}.0+0,0`,
     '-c:v', 'libx264rgb', '-preset', 'ultrafast', '-qp', '0', '-pix_fmt', 'bgr0', file], { stdio: ['pipe', 'inherit', 'inherit'] });
   const T0 = Date.now() / 1000; await p.waitForTimeout(600);
   const m = (beats[name] = {}); const mark = (k) => { m[k] = +(Date.now() / 1000 - T0).toFixed(3); log(name, 'mark', k, m[k]); };
@@ -80,7 +81,8 @@ if (TAKES.includes('checkin')) await mobileTake('checkin', async (p) => { await 
 if (TAKES.includes('insights')) await mobileTake('insights', async (p) => { await goto(p, '/insights'); await p.getByText(/What we’re noticing/).first().waitFor({ timeout: 90000 }); await p.waitForTimeout(4000); }, async (p, { mark, still, hold }) => {
   mark('read'); await hold(5000); await still('m_insights');
   await smoothTo(p, 'More things we’re noticing'); mark('more'); await hold(3500); await still('m_insights_more');
-  await goto(p, '/costs'); await p.getByText(/Money · recorded so far/).first().waitFor(); await hold(800); mark('costs'); await hold(4500); await still('m_costs');
+  await goto(p, '/costs'); await p.getByText(/Money · recorded so far/).first().waitFor(); await hold(800); mark('costs'); await hold(TALL ? 4000 : 4500); await still('m_costs');
+  if (TALL) { await smoothTo(p, 'Time · '); mark('costsTime'); await hold(3500); await still('m_costs_time'); } // recapture 2: Time card fully on screen
   await smoothTo(p, 'By activity'); mark('byActivity'); await hold(3500); await still('m_costs_by_activity');
 });
 

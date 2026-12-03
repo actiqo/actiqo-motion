@@ -5,6 +5,7 @@ set -euo pipefail
 cd "$(dirname "$(readlink -f "$0")")"; D=../..; B=../../../../brand; mkdir -p assets
 lnk() { ln -f "$1" "$2" 2>/dev/null || cp -f "$1" "$2"; }
 for f in $D/ui/film_selects/*.mp4; do lnk "$f" assets/$(basename "$f"); done
+for f in $D/ui/film_selects_tall/*; do lnk "$f" assets/$(basename "$f"); done
 lnk $D/ui/capture/mobile/d05_m_checkin_saved.png assets/d05_m_checkin_saved.png
 lnk $D/ui/capture/desktop/d05_d_home.png assets/d05_d_home.png
 lnk "$B/fonts/Inter[opsz,wght].ttf" assets/Inter.ttf; lnk "$B/fonts/Fraunces[SOFT,WONK,opsz,wght].ttf" assets/Fraunces.ttf
