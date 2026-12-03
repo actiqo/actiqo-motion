@@ -65,8 +65,12 @@ if (kind === 'keyframe') {
   outRel = `generations/raw/${shot}/${new Date().toISOString().replace(/[:.]/g, '-')}_${kind}.mp4`;
 }
 
+// Optional production-wide USD ceiling (budget.max_total_usd). Counts every paid call for this production that got past
+// submit (video/keyframe/lipsync 'submitted' entries + completed TTS). Budgets without the field are unaffected.
+const prodSpent = ledger.filter((e) => e.production === prod && !rejected.has(e.ts) && (e.kind === 'tts' ? e.status === 'completed' : e.status === 'submitted')).reduce((a, e) => a + (e.est_usd || 0), 0);
+if (budget.max_total_usd != null && prodSpent + est > budget.max_total_usd + 1e-9) die(`production cap: $${prodSpent.toFixed(2)} spent + $${est.toFixed(2)} > max_total_usd $${budget.max_total_usd}. Stop and report.`);
 const shown = JSON.stringify(input, (k, val) => (typeof val === 'string' && val.startsWith('data:') ? `<${val.length} chars of image data>` : val), 2);
-console.log(`\n${prod} · ${shot} · ${kind}\nendpoint: ${endpoint}\nestimated cost: $${est.toFixed(2)} (fal list price, ${budget.price_usd._source})\nprior paid calls for ${shot}: ${prior.length}\noutput → ${prod}/${outRel}\ninput:\n${shown}\n`);
+console.log(`\n${prod} · ${shot} · ${kind}\nendpoint: ${endpoint}\nestimated cost: $${est.toFixed(2)} (fal list price, ${budget.price_usd._source})\nprior paid calls for ${shot}: ${prior.length}\nproduction spend so far: $${prodSpent.toFixed(2)}${budget.max_total_usd != null ? ` of $${budget.max_total_usd} cap` : ''}\noutput → ${prod}/${outRel}\ninput:\n${shown}\n`);
 if (!flags.has('--confirm-spend')) { console.log('DRY RUN: nothing sent. Re-run with --confirm-spend to submit.'); process.exit(0); }
 const KEY = process.env.FAL_KEY; if (!KEY) die('FAL_KEY is not set (run with node --env-file=.env …)');
 

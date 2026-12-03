@@ -1,0 +1,35 @@
+{
+  "production": "d05-its-447",
+  "note": "ACTIQO 4.0 flagship commercial 'It's 4:47'. CAP APPROVED by owner 2026-12-03: $6.50 hard maximum. Authorised so far: S1 16:9 keyframe ($0.15) + Alex voice auditions (~$0.03). Every other paid call needs explicit owner approval at a review gate. --confirm-spend still required per call.",
+  "max_total_usd": 6.5,
+  "max_paid_video_per_shot": 2,
+  "max_keyframes_per_character": 3,
+  "keeper_requires": "never (Standard Veo not planned)",
+  "allow_4k": false,
+  "endpoints": {
+    "keyframe": "fal-ai/nano-banana-pro",
+    "keyframe_ref": "fal-ai/nano-banana-pro/edit",
+    "draft": "fal-ai/veo3.1/fast/image-to-video",
+    "keeper": "fal-ai/veo3.1/image-to-video"
+  },
+  "price_usd": {
+    "_source": "fal list prices as configured for D04 (actuals matched D01\u2013D04); re-verify live price in each dry run",
+    "fal-ai/nano-banana-pro": {
+      "per_image": 0.15
+    },
+    "fal-ai/nano-banana-pro/edit": {
+      "per_image": 0.15
+    },
+    "fal-ai/veo3.1/fast/image-to-video": {
+      "per_second_audio": 0.15,
+      "per_second_silent": 0.1
+    },
+    "fal-ai/veo3.1/image-to-video": {
+      "per_second_audio": 0.4,
+      "per_second_silent": 0.2
+    },
+    "fal-ai/sync-lipsync/v2/pro": {
+      "per_minute": 5.0
+    }
+  }
+}

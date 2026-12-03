@@ -1,0 +1,35 @@
+{
+  "shot": "S4v",
+  "status": "STATUS: DRAFT at P1 (2026-12-03). NOT APPROVED. Dry-run only until the owner approves the D05 budget and this shot.",
+  "use": "9:16 master close, composed independently.",
+  "keyframe": {
+    "endpoint": "fal-ai/nano-banana-pro/edit",
+    "reference": [
+      "references/casting/d01_alex_keyframe_v01_REUSED.png",
+      "references/keyframes/d05_s4_sideline_16x9_v01.png"
+    ],
+    "out": "references/keyframes/d05_s4v_sideline_9x16_v01.png",
+    "input": {
+      "aspect_ratio": "9:16",
+      "resolution": "2K",
+      "output_format": "png",
+      "num_images": 1,
+      "prompt": "Create a new photorealistic vertical 9:16 photograph of the same moment as the second reference image (the approved sideline frame), recomposed for a phone screen: THE SAME WOMAN as in the reference image. Preserve her exact facial identity: face shape, eyes, nose, natural skin texture, light-brown hair loosely tied back, minimal makeup, natural real-mom proportions (not a model, not influencer-polished). Same wardrobe: oatmeal knit crew-neck sweater over a plain white tee, blue jeans. Same olive jacket open over the sweater, same field, same golden backlight, same relaxed smile, hands in pockets, watching the practice off camera. Framed chest-up, centred, face in the upper-middle third. Keep the top 15% and bottom 25% calm. No text, no logos, no watermark."
+    }
+  },
+  "video": {
+    "draft_endpoint": "fal-ai/veo3.1/fast/image-to-video",
+    "keeper_endpoint": "fal-ai/veo3.1/image-to-video",
+    "input": {
+      "aspect_ratio": "9:16",
+      "resolution": "1080p",
+      "duration": "6s",
+      "generate_audio": false,
+      "prompt": "Vertical 9:16, realistic cinematic footage at real-time speed, same woman, same framing. She watches the practice, eyes following the play, smile slowly widening, a small relaxed breath. Hands stay in pockets. Soft golden backlight, blurred children moving behind. Very slow drift.",
+      "negative_prompt": "text on screen, readable phone or laptop screen, captions, subtitles, logos, labels, brand names, watermark, extra people, face changing, identity drift, wardrobe change, extra fingers, deformed hands, objects morphing, exaggerated expressions, mugging, laughing, fast camera move, cut, zoom, slow motion, lighting change"
+    }
+  },
+  "accept_if": [
+    "matches S4"
+  ]
+}
