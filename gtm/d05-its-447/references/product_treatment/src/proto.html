@@ -1,0 +1,55 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Inter;src:url(../../../../../brand/fonts/Inter[opsz,wght].ttf);font-weight:100 900}
+@font-face{font-family:Fraunces;src:url(../../../../../brand/fonts/Fraunces[SOFT,WONK,opsz,wght].ttf);font-weight:100 900}
+*{margin:0;box-sizing:border-box}body{background:#000}
+.f{position:relative;overflow:hidden}.w{width:1920px;height:1080px}.t{width:1080px;height:1920px}
+.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* generic, unbranded phone: matte black bezel, thin graphite edge, punch-hole camera, side keys */
+.phone{position:absolute;border-radius:10%/5.6%;background:#0d0f12;padding:2.6% 2.6% 3.4%;box-shadow:0 0 0 2px #3a3d42,0 0 0 3.5px #15171a,0 40px 90px rgba(0,0,0,.45),0 12px 30px rgba(0,0,0,.35)}
+.phone .scr{position:relative;width:100%;aspect-ratio:9/16;border-radius:7.2%/4.0%;overflow:hidden;background:#F5F2ED}
+.phone .scr::after{display:none;content:'';position:absolute;bottom:1.4%;left:50%;width:34%;height:0.55%;border-radius:4px;background:rgba(11,31,59,.55);transform:translateX(-50%)}
+.scrim{position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,14,24,.55) 0%,rgba(8,14,24,.25) 45%,rgba(8,14,24,0) 70%)}
+.scrim9{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,14,24,.5) 0%,rgba(8,14,24,.15) 30%,rgba(8,14,24,0) 45%)}
+.glare{position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,0) 38%);mix-blend-mode:screen;pointer-events:none}
+.phone .scr img{width:100%;display:block}
+.phone .cam{position:absolute;top:1.25%;left:50%;width:2.6%;aspect-ratio:1;border-radius:50%;background:#000;box-shadow:0 0 0 1.5px #1c1e22;transform:translateX(-50%);z-index:2}
+.phone .key{position:absolute;right:-1.1%;width:0.9%;background:#2b2e33;border-radius:2px}
+.head{position:absolute;font-family:Fraunces;font-weight:500;color:#fff;line-height:1.04;text-shadow:0 2px 24px rgba(0,0,0,.35)}
+.cap{position:absolute;font:500 36px/1.3 Inter;color:rgba(255,255,255,.92);text-shadow:0 2px 14px rgba(0,0,0,.4)}
+.mark{position:absolute}
+.card{position:absolute;border-radius:28px;overflow:hidden;background:#fff;box-shadow:0 30px 70px rgba(0,0,0,.30)}
+.card img{position:absolute;display:block}
+.tag{position:absolute;left:24px;top:20px;font:700 13px Inter;letter-spacing:.08em;color:#fff;background:rgba(11,31,59,.75);padding:5px 10px;border-radius:6px}
+</style></head><body>
+<!-- P1 reveal: real Home mapped into Alex's phone on the counter (homography), slight push -->
+<div class="f w" id="p1"><div id="p1z" style="position:absolute;inset:0;transform-origin:1060px 950px;transform:scale(1)">
+<img class="bg" src="../../keyframes/d05_s1_kitchen_16x9_v03.png" style="object-fit:cover">
+<img id="p1ui" src="../../../ui/capture/mobile/d05_m_home.png" style="position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0;filter:brightness(1.0) contrast(.96);opacity:.95"></div><span class="tag">P1 · REVEAL · PHONE IN CONTEXT · $0</span></div>
+<!-- P2 16:9 When to leave: device frame over defocused kitchen -->
+<div class="f w" id="p2"><img class="bg" src="bg_kitchen_16x9.jpg"><div class="scrim"></div>
+<img class="mark" src="../../../../../brand/logo/current/actiqo-wordmark-white-teal_480w.png" style="left:120px;top:96px;height:52px">
+<div class="head" style="left:120px;top:330px;width:620px;font-size:88px">When to leave.</div>
+<div class="cap" style="left:122px;top:560px;width:600px">Everyone knows when to leave,</div>
+<div class="phone" style="left:1180px;top:40px;width:560px"><div class="cam"></div><div class="key" style="top:20%;height:9%"></div><div class="key" style="top:31%;height:5%"></div><div class="scr"><img src="../../../ui/capture/mobile/d05_m_gp_before.png"></div></div>
+<span class="tag">P2 · DEVICE FRAME + LIFESTYLE BG · $0</span></div>
+<!-- P3 9:16 Who's driving -->
+<div class="f t" id="p3"><img class="bg" src="bg_kitchen_9x16.jpg"><div class="scrim9"></div>
+<img class="mark" src="../../../../../brand/logo/current/actiqo-wordmark-white-teal_480w.png" style="left:50%;transform:translateX(-50%);top:262px;height:50px">
+<div class="head" style="left:120px;right:160px;top:340px;font-size:62px;text-align:center">Who's driving.</div>
+<div class="cap" style="left:120px;right:160px;top:430px;text-align:center;font-size:38px">who's driving,</div>
+<div class="phone" style="left:213px;top:540px;width:654px"><div class="cam"></div><div class="key" style="top:20%;height:9%"></div><div class="scr"><img src="../../../ui/capture/mobile/d05_m_picker_jordan.png"></div></div>
+<span class="tag">P3 · 9:16 DEVICE + LIFESTYLE BG · $0</span></div>
+<!-- P4 16:9 tight clean crop: Costs & Time money + time cards, enlarged -->
+<div class="f w" id="p4"><img class="bg" src="bg_kitchen_16x9.jpg"><div class="scrim"></div>
+<img class="mark" src="../../../../../brand/logo/current/actiqo-wordmark-white-teal_480w.png" style="left:120px;top:96px;height:52px">
+<div class="head" style="left:120px;top:330px;width:620px;font-size:88px">Where the time and money go.</div>
+<div class="card" style="left:880px;top:90px;width:900px;height:900px;border-radius:34px"><img src="../../../ui/capture/mobile/d05_m_costs.png" style="width:1000px;left:-50px;top:-330px"></div>
+<span class="tag">P4 · TIGHT CLEAN CROP (READABILITY) · $0</span></div>
+<script>
+// homography: map UI rect (1080x1920) onto the phone screen quad in the 2752x1536 keyframe, displayed at 1920x1071.5 (cover → 1920x1080, offset)
+function solve(A,b){const n=b.length;for(let i=0;i<n;i++){let m=i;for(let r=i+1;r<n;r++)if(Math.abs(A[r][i])>Math.abs(A[m][i]))m=r;[A[i],A[m]]=[A[m],A[i]];[b[i],b[m]]=[b[m],b[i]];for(let r=i+1;r<n;r++){const f=A[r][i]/A[i][i];for(let c=i;c<n;c++)A[r][c]-=f*A[i][c];b[r]-=f*b[i];}}const x=Array(n);for(let i=n-1;i>=0;i--){let s=b[i];for(let c=i+1;c<n;c++)s-=A[i][c]*x[c];x[i]=s/A[i][i];}return x;}
+function H(src,dst){const A=[],b=[];for(let i=0;i<4;i++){const[x,y]=src[i],[u,v]=dst[i];A.push([x,y,1,0,0,0,-u*x,-u*y]);b.push(u);A.push([0,0,0,x,y,1,-v*x,-v*y]);b.push(v);}const h=solve(A,b);return[h[0],h[3],0,h[6],h[1],h[4],0,h[7],0,0,1,0,h[2],h[5],0,1];}
+const k=1920/2752, oy=(1080-1536*k)/2; const q=[[1380,1296],[1504,1283],[1628,1394],[1491,1411]].map(([x,y])=>[x*k,y*k+oy]);
+document.getElementById('p1ui').style.transform='matrix3d('+H([[0,0],[1080,0],[1080,1920],[0,1920]],q).join(',')+')';
+document.getElementById('p1z').style.transform='scale(1.6)';
+</script></body></html>

@@ -1,0 +1,28 @@
+{
+  "shot": "S5",
+  "status": "Owner-approved 2026-12-03 (Option B, $0.30 + one $0.15 retry reserve). Keyframe only; NO motion (screen composited in edit).",
+  "use": "Product reveal + \"when to leave\": real ACTIQO 4.0.1 screen composited into the blank phone screen with exact perspective (homography).",
+  "keyframe": {
+    "endpoint": "fal-ai/nano-banana-pro/edit",
+    "reference": [
+      "references/casting/d01_alex_keyframe_v01_REUSED.png",
+      "references/keyframes/d05_s1_kitchen_16x9_v03.png"
+    ],
+    "out": "references/keyframes/d05_s5_phonehand_16x9_v01.png",
+    "input": {
+      "aspect_ratio": "16:9",
+      "resolution": "2K",
+      "output_format": "png",
+      "num_images": 1,
+      "prompt": "Create a new photorealistic horizontal 16:9 photograph, a premium consumer-technology commercial shot, in the same kitchen as the second reference image (honey-oak cabinets, warm beige walls, laminate counter, warm late-afternoon window light, about 4500K). Over-the-shoulder view from just behind and above the right shoulder of ONE single woman, THE SAME WOMAN as in the first reference image (light-brown hair loosely tied back, oatmeal knit sweater over a white tee): her right shoulder and the soft back edge of her hair occupy the right fifth of the frame, out of focus; her forearms and both hands hold the phone; her face is not shown. There is exactly ONE person in the image: nobody else, no second head, no other shoulder or body anywhere, nothing in the left foreground. She holds a modern smartphone in both hands at chest height above the counter, upright in portrait orientation, screen facing the camera squarely and filling about 72% of the frame height, centred slightly left, held steady and level with only a very slight natural tilt. The phone is a generic modern smartphone with very thin, even black bezels, rounded corners and a slim dark-graphite frame; no logo, no brand, no notch or camera bump visible from the front. The screen is ON but completely blank: one flat, evenly lit, light neutral grey colour edge to edge, with no icons, no text, no interface, no reflections of objects. Her fingers wrap naturally around the sides and bottom of the phone without covering the screen: realistic hands, five fingers each, relaxed natural nails. The kitchen behind is softly out of focus with warm bokeh from the window; shallow depth of field, about 50mm, cinematic and true to life, calm mood. No text, no logos, no brand marks, no watermark anywhere."
+    }
+  },
+  "accept_if": [
+    "screen blank, evenly lit, corners fully visible (no finger over the glass)",
+    "hands natural, five fingers",
+    "no logos/text",
+    "same sweater + kitchen light",
+    "phone reads as a thin-bezel phone, not a tablet"
+  ],
+  "retry_note": "v01 rejected (material defect: a second, blurred person in the left foreground). v02 = one retry from the approved $0.15 reserve."
+}

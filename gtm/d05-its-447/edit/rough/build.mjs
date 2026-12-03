@@ -4,7 +4,8 @@
 // shown whole in one rounded window (no element re-animation, punch ≤ 1.0), brand = official wordmark + Inter/Fraunces + tokens.
 import { writeFileSync, existsSync } from 'node:fs';
 import { DUR, TIMES as T, SHOTS, CAPS, HEADS, HOOKS } from './timeline.mjs';
-const ASPECT = process.env.ASPECT ?? '16x9', HOOK = process.env.HOOK ?? 'A', CLEAN = process.env.CLEAN === '1', CUT = process.env.CUT ?? 'full';
+import { productV2 } from './product_v2.mjs';
+const ASPECT = process.env.ASPECT ?? '16x9', HOOK = process.env.HOOK ?? 'A', CLEAN = process.env.CLEAN === '1', CUT = process.env.CUT ?? 'full', TREAT = process.env.TREAT ?? 'v1'; // v1 = approved V1 masters; v2 = phone-in-hand / device / crop treatment
 const V = ASPECT === '9x16'; const Wd = V ? 1080 : 1920, Ht = V ? 1920 : 1080;
 const f = (x) => +(+x).toFixed(3);
 const KEY = { S1: V ? 's1v_kitchen_9x16_v01.jpg' : 's1_kitchen_16x9_v03.jpg', S2: 's2_keys_16x9_v01.jpg', S3: 's3_counter_16x9_v01.jpg', S4: V ? 's4v_sideline_9x16_v01.jpg' : 's4_sideline_16x9_v01.jpg' };
@@ -27,6 +28,10 @@ SHOTS.filter((s) => s.kind === 'still').forEach((s) => {
     anim.push(`tl.fromTo('#${id}_kb', { scale: ${s.push[0]} }, { scale: ${s.push[1]}, duration: ${f(s.t1 - s.t0)}, ease: 'none' }, ${s.t0});`);
   }
 });
+let PV = null;
+if (TREAT === 'v2' && T.side > T.reveal) {
+  PV = productV2({ V, T, SHOTS, Wd, Ht }); els.push(...PV.els); anim.push(...PV.anim);
+} else {
 // 2) brand canvas from the settle to the sideline, and again under the end card
 els.push(`<div id="canvas" class="clip full" style="background:${C.canvas}" data-start="${T.settle}" data-duration="${f(T.side - T.settle)}" data-track-index="2"></div>`);
 anim.push(`tl.fromTo('#canvas', { opacity: 0 }, { opacity: 1, duration: 0.55, ease: 'cubic-bezier(0.4,0,0.2,1)' }, ${T.settle});`);
@@ -44,7 +49,8 @@ SHOTS.filter((s) => s.kind === 'ui' || s.kind === 'uistill').forEach((s) => {
 });
 els.push(`</div>`);
 anim.push(`tl.fromTo('#win', { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 0.6, ease: 'cubic-bezier(0.4,0,0.2,1)' }, ${T.reveal});`, `tl.set('#win', { opacity: 0 }, ${T.side});`);
-if (T.side > T.reveal) { els.push(`<img id="pmark" class="clip" src="assets/actiqo-wordmark.png" data-start="${T.reveal}" data-duration="${f(T.side - T.reveal)}" data-track-index="10">`);
+}
+if (T.side > T.reveal) { els.push(`<img id="pmark" class="clip" src="assets/${PV ? 'actiqo-wordmark-white.png' : 'actiqo-wordmark.png'}" data-start="${T.reveal}" data-duration="${f(T.side - T.reveal)}" data-track-index="10">`);
   anim.push(`tl.fromTo('#pmark', { opacity: 0 }, { opacity: 1, duration: 0.5 }, ${f(T.reveal + 0.1)});`); }
 // 5) text layers (omitted in CLEAN masters)
 if (!CLEAN) {
@@ -52,10 +58,10 @@ if (!CLEAN) {
   els.push(`<div id="clock" class="clip" data-start="0.15" data-duration="${f(T.beatEnd - 0.15)}" data-track-index="5"><span>4:47 PM</span></div>`);
   anim.push(`tl.fromTo('#clock', { opacity: 0 }, { opacity: 1, duration: 0.25 }, 0.15);`);
   // feature headlines over the product section
-  HEADS.forEach((h, i) => { els.push(`<div id="hd${i}" class="clip head" data-start="${h.t0}" data-duration="${f(h.t1 - h.t0)}" data-track-index="6"><span>${h.txt}</span></div>`);
+  HEADS.forEach((h, i) => { els.push(`<div id="hd${i}" class="clip head${PV ? ' v2 ' + (V ? '' : PV.sideAt(h.t0 + 0.05)) : ''}" data-start="${h.t0}" data-duration="${f(h.t1 - h.t0)}" data-track-index="6"><span>${h.txt}</span></div>`);
     anim.push(`tl.fromTo('#hd${i}', { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.32, ease: 'cubic-bezier(0.2,0.8,0.2,1)' }, ${h.t0});`); });
   // speech captions (dialogue + narration)
-  CAPS.filter((c) => c.t0 < T.end).forEach((c, i) => { const prod = c.t0 >= T.reveal && c.t0 < T.side; els.push(`<div id="cp${i}" class="clip cap${prod ? ' cap-prod' : ''}" data-start="${c.t0}" data-duration="${f(c.t1 - c.t0)}" data-track-index="7"><span>${V ? c.txt.replace('coordinating. More', 'coordinating.<br>More') : c.txt}</span></div>`);
+  CAPS.filter((c) => c.t0 < T.end).forEach((c, i) => { const prod = c.t0 >= T.reveal && c.t0 < T.side; els.push(`<div id="cp${i}" class="clip cap${prod ? ' cap-prod' + (PV ? ' v2 ' + (V ? '' : PV.sideAt(c.t0 + 0.05)) : '') : ''}" data-start="${c.t0}" data-duration="${f(c.t1 - c.t0)}" data-track-index="7"><span>${V ? c.txt.replace('coordinating. More', 'coordinating.<br>More') : c.txt}</span></div>`);
     anim.push(`tl.fromTo('#cp${i}', { opacity: 0 }, { opacity: 1, duration: 0.10 }, ${c.t0});`); });
   // alternative hooks (text over the opening frame)
   (HOOKS[HOOK] ?? []).forEach((h, i) => { els.push(`<div id="hk${i}" class="clip hook" data-start="${h.t0}" data-duration="${f(h.t1 - h.t0)}" data-track-index="8"><span>${h.txt}</span></div>`);
@@ -99,10 +105,12 @@ html, body { width: ${Wd}px; height: ${Ht}px; overflow: hidden; background: #000
 `;
 const html = `<!doctype html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=${Wd}, height=${Ht}">
-<title>ACTIQO D05 · It's 4:47 · ROUGH v01 · ${ASPECT} · hook ${HOOK}${CLEAN ? ' · clean' : ''}</title>
+<title>ACTIQO D05 · It's 4:47 · ${TREAT} · ${CUT} · ${ASPECT} · hook ${HOOK}${CLEAN ? ' · clean' : ''}</title>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
 <!-- GENERATED by build.mjs. Live action = approved keyframe STILLS (motion pending approval). Product = REAL ACTIQO 4.0.1 capture (actiqo@8b4a7a4f0, QA, synthetic family). Audio muxed after render (../sound/mix.mjs). -->
-<style>${css}</style></head><body>
+<style>${css}${PV ? PV.css + `
+.head.v2 span{color:#fff;text-shadow:0 2px 28px rgba(0,0,0,.35)} .cap-prod.v2 span{color:rgba(255,255,255,.94);text-shadow:0 2px 16px rgba(0,0,0,.45)} #pmark{filter:drop-shadow(0 2px 10px rgba(0,0,0,.3))}
+${V ? '' : '.head.v2.right{left:auto;right:96px;width:700px;text-align:left} .head.v2.right span{font-size:76px} .cap-prod.v2.right{left:auto;right:96px;width:700px;top:700px}'}` : ''}</style></head><body>
 <div id="root" data-composition-id="main" data-start="0" data-duration="${DUR}" data-width="${Wd}" data-height="${Ht}">
 ${els.join('\n')}
 </div>
