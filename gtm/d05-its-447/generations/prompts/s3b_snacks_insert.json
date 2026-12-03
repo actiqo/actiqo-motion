@@ -1,6 +1,6 @@
 {
   "shot": "S3b",
-  "status": "STATUS: DRAFT at P1 (2026-12-03). NOT APPROVED. Dry-run only until the owner approves the D05 budget and this shot.",
+  "status": "Uses the S3 keyframe from s3a. Motion NOT approved.",
   "use": "~1.2 s insert under \"And apparently, we're bringing snacks.\" Same keyframe as S3a (no second keyframe spend).",
   "keyframe": {
     "out": "references/keyframes/d05_s3_counter_16x9_v01.png",

@@ -23,7 +23,8 @@ if (spent + est > B.cap_usd) die(`cap: $${(spent + est).toFixed(4)} would exceed
 if (!confirm) { console.log('DRY RUN: nothing sent.'); process.exit(0); }
 const KEY = process.env.FAL_KEY; if (!KEY) die('FAL_KEY not set');
 const H = { Authorization: `Key ${KEY}`, 'Content-Type': 'application/json' };
-const input = { text, voice, output_format: 'pcm_48000', timestamps: true, stability: B.stability ?? 0.5, similarity_boost: 0.75, language_code: 'en', ...(B.extra ?? {}) };
+const stabArg = process.argv.find((a) => a.startsWith('--stability=')); // optional per-read override (e.g. series narrator vs character); default = budget
+const input = { text, voice, output_format: 'pcm_48000', timestamps: true, stability: stabArg ? +stabArg.split('=')[1] : (B.stability ?? 0.5), similarity_boost: 0.75, language_code: 'en', ...(B.extra ?? {}) };
 const entry = { ts: new Date().toISOString(), production: prod, shot: 'narration', kind: 'tts', endpoint: B.endpoint, voice, chars: text.length, est_usd: +est.toFixed(5), status: 'submitted' };
 appendFileSync(LEDGER, JSON.stringify(entry) + '\n');
 const sub = await fetch(`https://queue.fal.run/${B.endpoint}`, { method: 'POST', headers: H, body: JSON.stringify(input) });

@@ -1,0 +1,26 @@
+{
+  "ts": "2026-12-03T18:31:49.811Z",
+  "production": "d05-its-447",
+  "shot": "s1v",
+  "kind": "keyframe",
+  "endpoint": "fal-ai/nano-banana-pro/edit",
+  "est_usd": 0.15,
+  "prompt_sha": "581e19168a0d",
+  "status": "completed",
+  "request_id": "01a23d2d-5450-7ae3-a294-008b3a0646eb",
+  "prompt_file": "s1v_kitchen_hook_vertical.json",
+  "input": {
+    "aspect_ratio": "9:16",
+    "resolution": "2K",
+    "output_format": "png",
+    "num_images": 1,
+    "prompt": "Create a new photorealistic vertical 9:16 photograph of the same moment as the second reference image (the approved horizontal kitchen frame, v03), recomposed for a phone screen: THE SAME WOMAN as in the reference image. Preserve her exact facial identity: face shape, eyes, nose, natural skin texture, light-brown hair loosely tied back, minimal makeup, natural real-mom proportions (not a model, not influencer-polished). Same wardrobe: oatmeal knit crew-neck sweater over a plain white tee, blue jeans. Same kitchen, same counter, same props (laptop turned away, dark phone flat on the counter, soccer cleats, dance bag), same light. Framed waist-up, centred, her face in the upper-middle third, the phone visible at the lower edge of the frame. Same expression: turning toward the phone, lips parted, sudden doubt. Keep the top 15% and bottom 25% of the frame visually calm for platform UI. Late-afternoon natural daylight from a window on the left, warm colour temperature around 4500K, soft realistic shadows. Premium consumer-tech commercial cinematography, true to life, not glossy stock, not an obvious AI render. No text anywhere, no logos, no brand marks, no labels, no watermark, no readable screens, no other people. Every prop is plain and unbranded: no logos, swooshes, stripes-as-marks, labels, printed words, numbers or packaging text anywhere. Hands, if visible, have five natural fingers in a relaxed, anatomically correct pose. Expression natural and unposed. No watermark.",
+    "image_urls": [
+      "<9686638 chars of image data>",
+      "<7962746 chars of image data>"
+    ]
+  },
+  "seed": null,
+  "description": "",
+  "output": "references/keyframes/d05_s1v_kitchen_9x16_v01.png"
+}

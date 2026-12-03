@@ -1,0 +1,152 @@
+{
+  "ts": "2026-12-03T18:32:07.391Z",
+  "production": "d05-its-447",
+  "shot": "narration",
+  "kind": "tts",
+  "endpoint": "elevenlabs/tts/eleven-v4",
+  "voice": "Matilda",
+  "chars": 35,
+  "est_usd": 0.0028,
+  "status": "completed",
+  "request_id": "01a23d2d-969b-7641-aae3-fabe9a31db25",
+  "input": {
+    "text": "Wait. You're picking her up, right?",
+    "voice": "Matilda",
+    "output_format": "pcm_48000",
+    "timestamps": true,
+    "stability": 0.4,
+    "similarity_boost": 0.75,
+    "language_code": "en"
+  },
+  "timestamps": [
+    {
+      "characters": [
+        "W",
+        "a",
+        "i",
+        "t",
+        ".",
+        " ",
+        "Y",
+        "o",
+        "u",
+        "'",
+        "r",
+        "e"
+      ],
+      "character_start_times_seconds": [
+        0,
+        0.25,
+        0.3,
+        0.35,
+        0.4,
+        0.6,
+        0.8,
+        0.827,
+        0.853,
+        0.88,
+        0.933,
+        0.987
+      ],
+      "character_end_times_seconds": [
+        0.25,
+        0.3,
+        0.35,
+        0.4,
+        0.6,
+        0.8,
+        0.827,
+        0.853,
+        0.88,
+        0.933,
+        0.987,
+        1.04
+      ]
+    },
+    {
+      "characters": [
+        " ",
+        "p",
+        "i",
+        "c",
+        "k",
+        "i",
+        "n",
+        "g",
+        " ",
+        "h",
+        "e",
+        "r",
+        " ",
+        "u",
+        "p",
+        ",",
+        " "
+      ],
+      "character_start_times_seconds": [
+        1.04,
+        1.12,
+        1.2,
+        1.213,
+        1.227,
+        1.24,
+        1.2530000000000001,
+        1.2670000000000001,
+        1.28,
+        1.36,
+        1.413,
+        1.467,
+        1.52,
+        1.6400000000000001,
+        1.7000000000000002,
+        1.76,
+        1.84
+      ],
+      "character_end_times_seconds": [
+        1.12,
+        1.2,
+        1.213,
+        1.227,
+        1.24,
+        1.2530000000000001,
+        1.2670000000000001,
+        1.28,
+        1.36,
+        1.413,
+        1.467,
+        1.52,
+        1.6400000000000001,
+        1.7000000000000002,
+        1.76,
+        1.84,
+        1.92
+      ]
+    },
+    {
+      "characters": [
+        "r",
+        "i",
+        "g",
+        "h",
+        "t",
+        "?"
+      ],
+      "character_start_times_seconds": [
+        1.92,
+        1.984,
+        2.048,
+        2.112,
+        2.176,
+        2.2399999999999998
+      ],
+      "character_end_times_seconds": [
+        1.984,
+        2.048,
+        2.112,
+        2.176,
+        2.2399999999999998,
+        2.56
+      ]
+    }
+  ]
+}

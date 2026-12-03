@@ -1,15 +1,17 @@
 # D05 · It's 4:47 — ACTIQO flagship commercial
 
-Governing brief: `brief/LAUNCH_PACKAGE.md`. Current gate: **Visual checkpoint 02 — rough-cut readiness, awaiting owner review** (`brief/VISUAL_CHECKPOINT_02.md`). P0/P1 approved 2026-12-03.
+Governing brief: `brief/LAUNCH_PACKAGE.md`. Current gate: **Checkpoint 03 — complete rough cuts, awaiting owner review** (`brief/VISUAL_CHECKPOINT_03.md`). P0/P1 approved 2026-12-03.
 
 | Phase | State |
 |---|---|
 | P0 product truth, script, budget | Done — checkpoint written. $0 spent. |
-| P1 visual direction, storyboard, thumbnail layout, keyframe prompts | Done as drafts (`references/storyboard/`, `generations/prompts/` — dry-run only). Paid keyframes await approval. |
+| P1 visual direction, storyboard, thumbnail layout, keyframe prompts | Done (`references/storyboard/`, `generations/prompts/`). |
 | P2 real 4.0.1 UI capture | **Done** (`ui/CAPTURE_RECORD.md`, `ui/FOOTAGE_MAP.md`); fixture + runtime deleted. |
 | Gallery (6 × 1270×760) | **APPROVED**, final QA done (`gallery/`). Not published. |
-| S1 keyframe | **v03 clean** (v02 fal cleanup + local lid delogo). Motion not approved. |
-| Alex voice | **Matilda** chosen (`audio/VOICE_SELECTION.md`); final reads not generated. |
-| P3–P7 | Not started. |
+| Keyframes | **All 7 frames done** (S1 v03 + S1v, S2, S3, S4, S4v); contact sheet `references/keyframes/d05_keyframes_contact.png`. |
+| Voices | Final reads done: Alex = Matilda, Jordan = Liam, Sarah narrator (`audio/vo/`). |
+| Rough cut v01 | **16:9 + 9:16 + hooks B/C** (`edit/rough/review/`, notes `edit/rough/ROUGH_V01.md`). Live action = stills. |
+| Gallery package | `gallery/package/ACTIQO_Gallery_v01.zip` (ready to distribute on approval). |
+| Motion + lip-sync, cutdowns, finals | Not started (paid gate). |
 
-Spend: **$0.33** of the approved $6.50 cap (`brief/budget.json`). Publishing: never without separate owner approval.
+Spend: **$1.12** of the approved $6.50 cap (`brief/budget.json`). Publishing: never without separate owner approval.

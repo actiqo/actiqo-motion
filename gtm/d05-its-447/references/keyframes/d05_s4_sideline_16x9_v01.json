@@ -1,0 +1,26 @@
+{
+  "ts": "2026-12-03T18:33:53.995Z",
+  "production": "d05-its-447",
+  "shot": "s4",
+  "kind": "keyframe",
+  "endpoint": "fal-ai/nano-banana-pro/edit",
+  "est_usd": 0.15,
+  "prompt_sha": "7551015b56d9",
+  "status": "completed",
+  "request_id": "01a23d2f-38e8-73b1-bdbf-4453f1edec4f",
+  "prompt_file": "s4_sideline_close.json",
+  "input": {
+    "aspect_ratio": "16:9",
+    "resolution": "2K",
+    "output_format": "png",
+    "num_images": 1,
+    "prompt": "Create a new photorealistic horizontal 16:9 photograph of THE SAME WOMAN as in the reference image. Preserve her exact facial identity: face shape, eyes, nose, natural skin texture, light-brown hair loosely tied back, minimal makeup, natural real-mom proportions (not a model, not influencer-polished). Same wardrobe: oatmeal knit crew-neck sweater over a plain white tee, blue jeans. Same sweater, now with a casual olive utility jacket open over it. She stands at the sideline of a community youth soccer field in the early evening, framed from the waist up, right of centre, three-quarter profile, hands in her jacket pockets, relaxed, watching the game off camera left with a small, genuine, unposed smile. No phone visible. Background: a soft-focus youth practice, kids in plain unbranded practice bibs, a small goal, trees, other parents far away and blurred. Low golden sunlight backlighting her hair, warm and natural. Roughly 85mm, shallow depth of field. Season-neutral (no snow, no autumn leaves). Premium consumer commercial cinematography, true to life. No text, no logos, no numbers or sponsor marks on clothing, no watermark. The second reference shows the same woman in her kitchen earlier the same afternoon: keep her face, hair and oatmeal sweater identical. Every prop is plain and unbranded: no logos, swooshes, stripes-as-marks, labels, printed words, numbers or packaging text anywhere. Hands, if visible, have five natural fingers in a relaxed, anatomically correct pose. Expression natural and unposed. No watermark.",
+    "image_urls": [
+      "<9686638 chars of image data>",
+      "<7962746 chars of image data>"
+    ]
+  },
+  "seed": null,
+  "description": "",
+  "output": "references/keyframes/d05_s4_sideline_16x9_v01.png"
+}

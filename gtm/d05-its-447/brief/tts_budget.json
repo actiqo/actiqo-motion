@@ -1,8 +1,8 @@
 {
   "production": "d05-its-447",
-  "note": "Owner-approved 2026-12-03: Alex voice auditions only (~$0.03). Narration (Sarah) and final reads need a later approval. Counts toward the $6.50 production cap.",
+  "note": "Owner-approved: Alex auditions (~$0.03, done) + final reads round (~$0.06, 2026-12-03): Alex x2 (Matilda), Jordan auditions x3, Sarah x5 (ACTIQO via IPA /ˈæktɛkoʊ/, stability 0.5 as D01/D02). Counts toward the $6.50 production cap.",
   "endpoint": "elevenlabs/tts/eleven-v4",
   "usd_per_1k_chars": 0.08,
-  "cap_usd": 0.035,
+  "cap_usd": 0.1,
   "stability": 0.4
 }

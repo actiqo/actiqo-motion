@@ -62,3 +62,9 @@ gtm/*/edit/assets/
 !gtm/d03-practice-starts-at-five/ui/capture/
 !gtm/d04-tasting-notes/ui/capture/
 gtm/*/edit/rough/assets/
+# D05 edit: hard-linked/derived render inputs and renders stay local
+gtm/d05-its-447/edit/rough/assets/
+gtm/d05-its-447/edit/rough/renders/
+gtm/d05-its-447/edit/rough/index.html
+gtm/d05-its-447/edit/rough/.hyperframes/
+gtm/d05-its-447/edit/sound/out/

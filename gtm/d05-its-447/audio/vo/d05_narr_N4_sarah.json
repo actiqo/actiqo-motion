@@ -1,0 +1,155 @@
+{
+  "ts": "2026-12-03T18:32:39.610Z",
+  "production": "d05-its-447",
+  "shot": "narration",
+  "kind": "tts",
+  "endpoint": "elevenlabs/tts/eleven-v4",
+  "voice": "Sarah",
+  "chars": 36,
+  "est_usd": 0.00288,
+  "status": "completed",
+  "request_id": "01a23d2e-1466-78f0-94e4-824c4f5b1701",
+  "input": {
+    "text": "Less coordinating. More being there.",
+    "voice": "Sarah",
+    "output_format": "pcm_48000",
+    "timestamps": true,
+    "stability": 0.5,
+    "similarity_boost": 0.75,
+    "language_code": "en"
+  },
+  "timestamps": [
+    {
+      "characters": [
+        "L",
+        "e",
+        "s",
+        "s",
+        " ",
+        "c",
+        "o",
+        "o",
+        "r",
+        "d",
+        "i",
+        "n"
+      ],
+      "character_start_times_seconds": [
+        0,
+        0.2,
+        0.24,
+        0.28,
+        0.32,
+        0.4,
+        0.48,
+        0.56,
+        0.608,
+        0.656,
+        0.704,
+        0.752
+      ],
+      "character_end_times_seconds": [
+        0.2,
+        0.24,
+        0.28,
+        0.32,
+        0.4,
+        0.48,
+        0.56,
+        0.608,
+        0.656,
+        0.704,
+        0.752,
+        0.8
+      ]
+    },
+    {
+      "characters": [
+        "a",
+        "t",
+        "i",
+        "n",
+        "g",
+        ".",
+        " ",
+        "M",
+        "o",
+        "r",
+        "e"
+      ],
+      "character_start_times_seconds": [
+        0.8,
+        0.88,
+        0.9600000000000001,
+        1.04,
+        1.12,
+        1.2000000000000002,
+        1.28,
+        1.6800000000000002,
+        1.76,
+        1.84,
+        1.9200000000000002
+      ],
+      "character_end_times_seconds": [
+        0.88,
+        0.9600000000000001,
+        1.04,
+        1.12,
+        1.2000000000000002,
+        1.28,
+        1.6800000000000002,
+        1.76,
+        1.84,
+        1.9200000000000002,
+        2
+      ]
+    },
+    {
+      "characters": [
+        " ",
+        "b",
+        "e",
+        "i",
+        "n",
+        "g",
+        " ",
+        "t",
+        "h",
+        "e",
+        "r",
+        "e",
+        "."
+      ],
+      "character_start_times_seconds": [
+        2,
+        2.16,
+        2.224,
+        2.288,
+        2.352,
+        2.416,
+        2.48,
+        2.56,
+        2.624,
+        2.6879999999999997,
+        2.752,
+        2.816,
+        2.88
+      ],
+      "character_end_times_seconds": [
+        2.16,
+        2.224,
+        2.288,
+        2.352,
+        2.416,
+        2.48,
+        2.56,
+        2.624,
+        2.6879999999999997,
+        2.752,
+        2.816,
+        2.88,
+        3.2
+      ]
+    }
+  ]
+}

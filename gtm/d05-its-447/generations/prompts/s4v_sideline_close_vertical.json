@@ -1,6 +1,6 @@
 {
   "shot": "S4v",
-  "status": "STATUS: DRAFT at P1 (2026-12-03). NOT APPROVED. Dry-run only until the owner approves the D05 budget and this shot.",
+  "status": "STATUS: keyframe APPROVED by owner 2026-12-03 (part of the $0.75 five-keyframe set). Motion NOT approved.",
   "use": "9:16 master close, composed independently.",
   "keyframe": {
     "endpoint": "fal-ai/nano-banana-pro/edit",
@@ -14,7 +14,7 @@
       "resolution": "2K",
       "output_format": "png",
       "num_images": 1,
-      "prompt": "Create a new photorealistic vertical 9:16 photograph of the same moment as the second reference image (the approved sideline frame), recomposed for a phone screen: THE SAME WOMAN as in the reference image. Preserve her exact facial identity: face shape, eyes, nose, natural skin texture, light-brown hair loosely tied back, minimal makeup, natural real-mom proportions (not a model, not influencer-polished). Same wardrobe: oatmeal knit crew-neck sweater over a plain white tee, blue jeans. Same olive jacket open over the sweater, same field, same golden backlight, same relaxed smile, hands in pockets, watching the practice off camera. Framed chest-up, centred, face in the upper-middle third. Keep the top 15% and bottom 25% calm. No text, no logos, no watermark."
+      "prompt": "Create a new photorealistic vertical 9:16 photograph of the same moment as the second reference image (the approved sideline frame), recomposed for a phone screen: THE SAME WOMAN as in the reference image. Preserve her exact facial identity: face shape, eyes, nose, natural skin texture, light-brown hair loosely tied back, minimal makeup, natural real-mom proportions (not a model, not influencer-polished). Same wardrobe: oatmeal knit crew-neck sweater over a plain white tee, blue jeans. Same olive jacket open over the sweater, same field, same golden backlight, same relaxed smile, hands in pockets, watching the practice off camera. Framed chest-up, centred, face in the upper-middle third. Keep the top 15% and bottom 25% calm. No text, no logos, no watermark. Every prop is plain and unbranded: no logos, swooshes, stripes-as-marks, labels, printed words, numbers or packaging text anywhere. Hands, if visible, have five natural fingers in a relaxed, anatomically correct pose. Expression natural and unposed. No watermark."
     }
   },
   "video": {

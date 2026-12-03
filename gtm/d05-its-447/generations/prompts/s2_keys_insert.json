@@ -1,17 +1,20 @@
 {
   "shot": "S2",
-  "status": "STATUS: DRAFT at P1 (2026-12-03). NOT APPROVED. Dry-run only until the owner approves the D05 budget and this shot.",
+  "status": "STATUS: keyframe APPROVED by owner 2026-12-03 (part of the $0.75 five-keyframe set). Motion NOT approved.",
   "use": "~1.0 s motivated insert under \"Practice starts at five.\" Vertical uses a centred crop (QA for softness; 9:16 regen only as contingency).",
   "keyframe": {
     "endpoint": "fal-ai/nano-banana-pro/edit",
-    "reference": "references/casting/d01_alex_keyframe_v01_REUSED.png",
+    "reference": [
+      "references/casting/d01_alex_keyframe_v01_REUSED.png",
+      "references/keyframes/d05_s1_kitchen_16x9_v03.png"
+    ],
     "out": "references/keyframes/d05_s2_keys_16x9_v01.png",
     "input": {
       "aspect_ratio": "16:9",
       "resolution": "2K",
       "output_format": "png",
       "num_images": 1,
-      "prompt": "Create a new photorealistic horizontal 16:9 close-up detail photograph in the entryway of the same ordinary Midwestern suburban home as in the reference: honey-oak kitchen cabinets and oak window trim, warm beige walls, lived-in but uncluttered. A simple wall hook on a beige wall beside oak door trim holds one plain key ring with ordinary metal car keys and a small plain black fob. Below, on a wooden bench, a navy youth soccer duffel bag sits open with cleats and shin guards inside, plus a lime-green water bottle. A woman's hand in an oatmeal knit sweater cuff enters from the right edge of frame, reaching toward the keys. Keep the main action in the centre third of the frame. Shallow depth of field, roughly 50mm, Late-afternoon natural daylight from a window on the left, warm colour temperature around 4500K, soft realistic shadows. Premium consumer-tech commercial cinematography, true to life, not glossy stock, not an obvious AI render. No text anywhere, no logos, no brand marks, no labels, no watermark, no readable screens, no other people."
+      "prompt": "Create a new photorealistic horizontal 16:9 close-up detail photograph in the entryway of the same ordinary Midwestern suburban home as in the reference: honey-oak kitchen cabinets and oak window trim, warm beige walls, lived-in but uncluttered. A simple wall hook on a beige wall beside oak door trim holds one plain key ring with ordinary metal car keys and a small plain black fob. Below, on a wooden bench, a navy youth soccer duffel bag sits open with cleats and shin guards inside, plus a lime-green water bottle. A woman's hand in an oatmeal knit sweater cuff enters from the right edge of frame, reaching toward the keys. Keep the main action in the centre third of the frame. Shallow depth of field, roughly 50mm, Late-afternoon natural daylight from a window on the left, warm colour temperature around 4500K, soft realistic shadows. Premium consumer-tech commercial cinematography, true to life, not glossy stock, not an obvious AI render. No text anywhere, no logos, no brand marks, no labels, no watermark, no readable screens, no other people. Match the approved kitchen frame (second reference) for the exact same house, oak trim, wall colour and late-afternoon light. Every prop is plain and unbranded: no logos, swooshes, stripes-as-marks, labels, printed words, numbers or packaging text anywhere. Hands, if visible, have five natural fingers in a relaxed, anatomically correct pose. Expression natural and unposed. No watermark."
     }
   },
   "video": {

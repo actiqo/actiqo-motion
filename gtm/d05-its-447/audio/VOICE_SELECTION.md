@@ -23,3 +23,17 @@ Matilda is the most understated on every melody measure (narrowest pitch range, 
 
 ## Next (needs approval, ~$0.02)
 Final Alex reads in Matilda as separate files so the edit can place them: "Wait. You're picking her up, right?" / "Practice starts at five. Dance at five-fifteen. And apparently, we're bringing snacks." Jordan's single line ("I thought you were.") needs a male voice pick (1–2 short reads, ≈$0.003). Sarah narration (4 lines, ≈$0.02). All inside the $6.50 cap.
+
+## Final reads (2026-12-03, owner-approved round, $0.0372) — `audio/vo/`
+| Line | Voice | File |
+|---|---|---|
+| "Wait. You're picking her up, right?" | Alex · Matilda (stab 0.4) | `d05_alex_L1_matilda.wav` |
+| "Practice starts at five. Dance at five-fifteen. And apparently... we're bringing snacks." | Alex · Matilda | `d05_alex_L2_matilda.wav` |
+| "I thought you were." | **Jordan · Liam** (chosen) | `jordan_audition/d05_jordan_Liam.wav` |
+| "This is why we built /ˈæktɛkoʊ/." | Sarah (stab 0.5, series) | `d05_narr_N1_sarah.wav` |
+| "Everyone knows when to leave, who's driving, and what needs to come along." | Sarah | `d05_narr_N2_sarah.wav` |
+| "And over time, see where your family's time, money and energy go, so you can decide what's worth it." | Sarah | `d05_narr_N3_sarah.wav` |
+| "Less coordinating. More being there." | Sarah | `d05_narr_N4_sarah.wav` |
+| "Get started free at get /ˈæktɛkoʊ/ dot com." | Sarah | `d05_narr_N5_cta_sarah.wav` |
+
+**Jordan pick (`vo/jordan_audition/metrics.json`):** Liam — steadiest, most understated read (pitch jumpiness 0.41 vs Chris 2.58 / Eric 1.64; narrowest range 12.3 st; smallest loudness swing 8.8 dB); 153 Hz sits clearly under Matilda's 198 Hz, so the two separate on a phone speaker. On the phone-band EQ it reads as a real speakerphone reply, deadpan.

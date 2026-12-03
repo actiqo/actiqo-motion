@@ -1,0 +1,96 @@
+{
+  "ts": "2026-12-03T18:32:17.485Z",
+  "production": "d05-its-447",
+  "shot": "narration",
+  "kind": "tts",
+  "endpoint": "elevenlabs/tts/eleven-v4",
+  "voice": "Eric",
+  "chars": 19,
+  "est_usd": 0.00152,
+  "status": "completed",
+  "request_id": "01a23d2d-be28-7fe2-9fad-149d1b904874",
+  "input": {
+    "text": "I thought you were.",
+    "voice": "Eric",
+    "output_format": "pcm_48000",
+    "timestamps": true,
+    "stability": 0.4,
+    "similarity_boost": 0.75,
+    "language_code": "en"
+  },
+  "timestamps": [
+    {
+      "characters": [
+        "I",
+        " ",
+        "t",
+        "h",
+        "o",
+        "u",
+        "g",
+        "h",
+        "t",
+        " ",
+        "y",
+        "o",
+        "u",
+        " ",
+        "w",
+        "e",
+        "r",
+        "e"
+      ],
+      "character_start_times_seconds": [
+        0,
+        0.24,
+        0.36,
+        0.377,
+        0.394,
+        0.411,
+        0.429,
+        0.446,
+        0.463,
+        0.48,
+        0.56,
+        0.587,
+        0.613,
+        0.64,
+        0.8,
+        0.84,
+        0.88,
+        0.92
+      ],
+      "character_end_times_seconds": [
+        0.24,
+        0.36,
+        0.377,
+        0.394,
+        0.411,
+        0.429,
+        0.446,
+        0.463,
+        0.48,
+        0.56,
+        0.587,
+        0.613,
+        0.64,
+        0.8,
+        0.84,
+        0.88,
+        0.92,
+        0.96
+      ]
+    },
+    {
+      "characters": [
+        "."
+      ],
+      "character_start_times_seconds": [
+        0.96
+      ],
+      "character_end_times_seconds": [
+        1.28
+      ]
+    }
+  ]
+}

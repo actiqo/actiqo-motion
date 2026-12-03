@@ -1,6 +1,6 @@
 {
   "shot": "S1v",
-  "status": "STATUS: DRAFT at P1 (2026-12-03). NOT APPROVED. Dry-run only until the owner approves the D05 budget and this shot.",
+  "status": "STATUS: keyframe APPROVED by owner 2026-12-03 (part of the $0.75 five-keyframe set). Motion NOT approved.",
   "use": "9:16 master 0.0\u20134.0 s, composed independently (not a crop).",
   "keyframe": {
     "endpoint": "fal-ai/nano-banana-pro/edit",
@@ -14,7 +14,7 @@
       "resolution": "2K",
       "output_format": "png",
       "num_images": 1,
-      "prompt": "Create a new photorealistic vertical 9:16 photograph of the same moment as the second reference image (the approved horizontal kitchen frame, v03), recomposed for a phone screen: THE SAME WOMAN as in the reference image. Preserve her exact facial identity: face shape, eyes, nose, natural skin texture, light-brown hair loosely tied back, minimal makeup, natural real-mom proportions (not a model, not influencer-polished). Same wardrobe: oatmeal knit crew-neck sweater over a plain white tee, blue jeans. Same kitchen, same counter, same props (laptop turned away, dark phone flat on the counter, soccer cleats, dance bag), same light. Framed waist-up, centred, her face in the upper-middle third, the phone visible at the lower edge of the frame. Same expression: turning toward the phone, lips parted, sudden doubt. Keep the top 15% and bottom 25% of the frame visually calm for platform UI. Late-afternoon natural daylight from a window on the left, warm colour temperature around 4500K, soft realistic shadows. Premium consumer-tech commercial cinematography, true to life, not glossy stock, not an obvious AI render. No text anywhere, no logos, no brand marks, no labels, no watermark, no readable screens, no other people."
+      "prompt": "Create a new photorealistic vertical 9:16 photograph of the same moment as the second reference image (the approved horizontal kitchen frame, v03), recomposed for a phone screen: THE SAME WOMAN as in the reference image. Preserve her exact facial identity: face shape, eyes, nose, natural skin texture, light-brown hair loosely tied back, minimal makeup, natural real-mom proportions (not a model, not influencer-polished). Same wardrobe: oatmeal knit crew-neck sweater over a plain white tee, blue jeans. Same kitchen, same counter, same props (laptop turned away, dark phone flat on the counter, soccer cleats, dance bag), same light. Framed waist-up, centred, her face in the upper-middle third, the phone visible at the lower edge of the frame. Same expression: turning toward the phone, lips parted, sudden doubt. Keep the top 15% and bottom 25% of the frame visually calm for platform UI. Late-afternoon natural daylight from a window on the left, warm colour temperature around 4500K, soft realistic shadows. Premium consumer-tech commercial cinematography, true to life, not glossy stock, not an obvious AI render. No text anywhere, no logos, no brand marks, no labels, no watermark, no readable screens, no other people. Every prop is plain and unbranded: no logos, swooshes, stripes-as-marks, labels, printed words, numbers or packaging text anywhere. Hands, if visible, have five natural fingers in a relaxed, anatomically correct pose. Expression natural and unposed. No watermark."
     }
   },
   "video": {
