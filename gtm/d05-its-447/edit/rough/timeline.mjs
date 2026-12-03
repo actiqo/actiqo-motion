@@ -10,7 +10,7 @@ const r3 = (x) => +x.toFixed(3);
 // ---- voice files + word timing helpers ----
 const VOF = {
   L1: 'audio/vo/d05_alex_L1_matilda.wav', L2: 'audio/vo/d05_alex_L2_matilda.wav', J: 'audio/vo/jordan_audition/d05_jordan_Liam.wav',
-  N1: process.env.N1_ORIG === '1' ? 'audio/vo/d05_narr_N1_sarah.wav' : 'audio/vo/d05_narr_N1_sarah_ACTIQOfix.wav', /* ACTIQO fix: CTA pronunciation spliced in; N1_ORIG=1 = V1 audio */ N2: 'audio/vo/d05_narr_N2_sarah.wav', N3: 'audio/vo/d05_narr_N3_sarah.wav', N4: 'audio/vo/d05_narr_N4_sarah.wav', N5: 'audio/vo/d05_narr_N5_cta_sarah.wav',
+  N1: ({ orig: 'audio/vo/d05_narr_N1_sarah.wav', splice: 'audio/vo/d05_narr_N1_sarah_ACTIQOfix.wav', t4: 'audio/vo/d05_narr_N1_sarah_pickup_t4.wav' })[process.env.N1_VER ?? (process.env.N1_ORIG === '1' ? 'orig' : '')] ?? 'audio/vo/d05_narr_N1_sarah_pickup_t1.wav', /* N1 = clean pickup read t1 (first-syllable stress like the CTA); N1_VER=orig|splice|t4 for earlier/alt versions */ N2: 'audio/vo/d05_narr_N2_sarah.wav', N3: 'audio/vo/d05_narr_N3_sarah.wav', N4: 'audio/vo/d05_narr_N4_sarah.wav', N5: 'audio/vo/d05_narr_N5_cta_sarah.wav',
 };
 const chars = (k) => { const ts = JSON.parse(readFileSync(join(D, VOF[k].replace(/\.wav$/, '.json')), 'utf8')).timestamps; return ts.flatMap((t) => t.characters.map((c, i) => ({ c, s: t.character_start_times_seconds[i], e: t.character_end_times_seconds[i] }))); };
 const W = Object.fromEntries(Object.keys(VOF).map((k) => [k, chars(k)]));
@@ -146,7 +146,7 @@ SFX.push({ id: 'saved_cue', at: r3(T.end + 0.05) });
 const KEYOF = Object.fromEntries(Object.entries(VOF).map(([k, f]) => [f, k]));
 for (const v of V) {
   const who = v.id[0] === 'L' ? 'alex' : v.id === 'J' ? 'jordan' : 'narr';
-  if (process.env.TREAT !== 'v2' || v.cap.length <= 38) { CAP.push({ t0: v.at, t1: v.end, txt: v.cap, speaker: who }); continue; }
+  if (!['v2', 'v3'].includes(process.env.TREAT) || v.cap.length <= 38) { CAP.push({ t0: v.at, t1: v.end, txt: v.cap, speaker: who }); continue; }
   const chs = W[KEYOF[v.file]].filter((c) => c.s >= v.src[0] - 0.001 && c.e <= v.src[1] + 0.001);
   const LIM = process.env.ASPECT === '9x16' ? 34 : 60;
   const prot = v.cap.replace(/(\w+), (\w+ and \w+)/g, '$1\u2063 $2'); // keep lists like "time, money and energy" together

@@ -15,6 +15,6 @@ if [ ! -s "$PIC" ] || [ "${FORCE:-0}" = 1 ]; then
   npx --yes hyperframes@0.9.72 render . -f 30 --video-frame-format png -q looks -o "$PIC" --quiet >/dev/null
 fi
 [ -s ../sound/out/d05_${C}_${MIX}.wav ] || (cd ../sound && CUT=$C node mix.mjs >/dev/null)
-NAME=ACTIQO_D05_Its447_${LEN}_${A}_hook${H}${SUF}$([ $TR = v2 ] && echo _v2 || true)
+NAME=ACTIQO_D05_Its447_${LEN}_${A}_hook${H}${SUF}$([ $TR != v1 ] && echo _$TR || true)
 ffmpeg -nostdin -v error -y -i "$PIC" -i ../sound/out/d05_${C}_${MIX}.wav -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 320k -ar 48000 -shortest -movflags +faststart "$OUTDIR/$NAME.mp4"
 echo "$OUTDIR/$NAME.mp4 $(ffprobe -v error -show_entries format=duration -of csv=p=0 "$OUTDIR/$NAME.mp4")"

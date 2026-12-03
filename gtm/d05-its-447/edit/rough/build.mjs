@@ -5,6 +5,7 @@
 import { writeFileSync, existsSync } from 'node:fs';
 import { DUR, TIMES as T, SHOTS, CAPS, HEADS, HOOKS } from './timeline.mjs';
 import { productV2 } from './product_v2.mjs';
+import { productV3 } from './product_v3.mjs';
 const ASPECT = process.env.ASPECT ?? '16x9', HOOK = process.env.HOOK ?? 'A', CLEAN = process.env.CLEAN === '1', CUT = process.env.CUT ?? 'full', TREAT = process.env.TREAT ?? 'v1'; // v1 = approved V1 masters; v2 = phone-in-hand / device / crop treatment
 const V = ASPECT === '9x16'; const Wd = V ? 1080 : 1920, Ht = V ? 1920 : 1080;
 const f = (x) => +(+x).toFixed(3);
@@ -20,7 +21,7 @@ const els = []; const anim = [];
 const LIVE = { s1: { f: V ? 'live_s1v.mp4' : 'live_s1.mp4', ms: 0 } /* S1v asset already starts at raw 0.5 s */, s2: { f: 'live_s2.mp4', ms: +(process.env.MS_S2 ?? 1.9) }, s3a: { f: 'live_s3a.mp4', ms: +(process.env.MS_S3A ?? 0.7) },
   s3b: { f: 'live_s3b.mp4', ms: +(process.env.MS_S3B ?? 0.4) }, s4: { f: V ? 'live_s4v.mp4' : 'live_s4.mp4', ms: +(process.env.MS_S4 ?? (V ? 0.0 : 0.3)) } };
 // v2: the outgoing live shot must run under the hand-plate dissolve (no dip to black when it ends before the plate is opaque)
-if (TREAT === 'v2') { const ui0 = SHOTS.find((x) => x.kind === 'ui' && (x.id === 'home' || x.id === 'gpBefore')); if (ui0) for (const st of SHOTS.filter((x) => x.kind === 'still')) if (st.t1 <= ui0.t0 + 0.001 && st.t1 > ui0.t0 - 0.7) st.t1 = ui0.t0 + 0.05; }
+if (TREAT === 'v2' || TREAT === 'v3') { const ui0 = SHOTS.find((x) => x.kind === 'ui' && (TREAT === 'v3' || x.id === 'home' || x.id === 'gpBefore')); if (ui0) for (const st of SHOTS.filter((x) => x.kind === 'still')) if (st.t1 <= ui0.t0 + 0.001 && st.t1 > ui0.t0 - 0.7) st.t1 = ui0.t0 + 0.05; }
 SHOTS.filter((s) => s.kind === 'still').forEach((s) => {
   const id = `st_${s.id}`; const L = LIVE[s.id];
   if (L && existsSync(new URL(`./assets/${L.f}`, import.meta.url))) {
@@ -31,8 +32,8 @@ SHOTS.filter((s) => s.kind === 'still').forEach((s) => {
   }
 });
 let PV = null;
-if (TREAT === 'v2' && T.side > T.reveal) {
-  PV = productV2({ V, T, SHOTS, Wd, Ht }); els.push(...PV.els); anim.push(...PV.anim);
+if ((TREAT === 'v2' || TREAT === 'v3') && T.side > T.reveal) {
+  PV = (TREAT === 'v3' ? productV3 : productV2)({ V, T, SHOTS, Wd, Ht }); els.push(...PV.els); anim.push(...PV.anim);
 } else {
 // 2) brand canvas from the settle to the sideline, and again under the end card
 els.push(`<div id="canvas" class="clip full" style="background:${C.canvas}" data-start="${T.settle}" data-duration="${f(T.side - T.settle)}" data-track-index="2"></div>`);
@@ -53,7 +54,15 @@ els.push(`</div>`);
 anim.push(`tl.fromTo('#win', { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 0.6, ease: 'cubic-bezier(0.4,0,0.2,1)' }, ${T.reveal});`, `tl.set('#win', { opacity: 0 }, ${T.side});`);
 }
 if (T.side > T.reveal) { els.push(`<img id="pmark" class="clip" src="assets/${PV ? 'actiqo-wordmark-white.png' : 'actiqo-wordmark.png'}" data-start="${T.reveal}" data-duration="${f(T.side - T.reveal)}" data-track-index="10">`);
-  anim.push(`tl.fromTo('#pmark', { opacity: 0 }, { opacity: 1, duration: 0.5 }, ${f(T.reveal + 0.1)});`); }
+  anim.push(`tl.fromTo('#pmark', { opacity: 0 }, { opacity: 1, duration: 0.5 }, ${f(T.reveal + 0.1)});`); 
+  if (PV?.tones?.length) { els.push(`<img id="pmark2" class="clip" src="assets/actiqo-wordmark.png" style="opacity:0" data-start="${T.reveal}" data-duration="${f(T.side - T.reveal)}" data-track-index="11">`);
+    const SH0 = '0 1px 2px rgba(0,0,0,.85),0 2px 12px rgba(0,0,0,.55),0 0 1px rgba(0,0,0,.9)', SH1 = '0 1px 2px rgba(0,0,0,0),0 2px 12px rgba(0,0,0,0),0 0 1px rgba(0,0,0,0)';
+    const HS0 = '0 2px 28px rgba(0,0,0,.35)', HS1 = '0 2px 28px rgba(0,0,0,0)';
+    for (const tn of PV.tones) { const d = tn.d || 0.001;
+      anim.push(`tl.to('.cap2 span', { color: '${tn.dark ? C.ink : '#ffffff'}', textShadow: '${tn.dark ? SH1 : SH0}', duration: ${d}, ease: 'none' }, ${tn.t});`,
+        `tl.to('.head.v2 span', { color: '${tn.dark ? C.ink : '#ffffff'}', textShadow: '${tn.dark ? HS1 : HS0}', duration: ${d}, ease: 'none' }, ${tn.t});`,
+        `tl.to('#pmark', { opacity: ${tn.dark ? 0 : 1}, duration: ${d}, ease: 'none' }, ${tn.t});`, `tl.to('#pmark2', { opacity: ${tn.dark ? 1 : 0}, duration: ${d}, ease: 'none' }, ${tn.t});`); } }
+}
 // 5) text layers (omitted in CLEAN masters)
 if (!CLEAN) {
   // clock super on the kitchen
@@ -86,7 +95,7 @@ html, body { width: ${Wd}px; height: ${Ht}px; overflow: hidden; background: #000
 #root { position: relative; width: ${Wd}px; height: ${Ht}px; overflow: hidden; background: #000; }
 .full { position: absolute; inset: 0; overflow: hidden; }
 .vid { object-fit: cover; width: 100%; height: 100%; }
-#pmark { position: absolute; ${V ? 'left: 50%; transform: translateX(-50%); top: 262px; height: 50px;' : 'left: 110px; top: 92px; height: 54px;'} }
+#pmark, #pmark2 { position: absolute; ${V ? 'left: 50%; transform: translateX(-50%); top: 262px; height: 50px;' : 'left: 110px; top: 92px; height: 54px;'} }
 .kb { position: absolute; inset: 0; transform-origin: 50% 45%; } .kb img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .win { position: absolute; overflow: hidden; border-radius: ${V ? 34 : 30}px; background: #fff; box-shadow: 0 5px 10px rgba(11,31,59,.05), 0 30px 70px rgba(11,31,59,.12); border: 1px solid rgba(11,31,59,.08); }
 .inwin { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }

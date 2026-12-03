@@ -1,0 +1,131 @@
+{
+  "ts": "2026-12-03T22:02:20.120Z",
+  "production": "d05-its-447",
+  "shot": "narration",
+  "kind": "tts",
+  "endpoint": "elevenlabs/tts/eleven-v4",
+  "voice": "Sarah",
+  "chars": 28,
+  "est_usd": 0.00224,
+  "status": "completed",
+  "request_id": "01a23dee-0c3a-7821-b10c-f23a331856b8",
+  "input": {
+    "text": "This is why we built Acteko.",
+    "voice": "Sarah",
+    "output_format": "pcm_48000",
+    "timestamps": true,
+    "stability": 0.5,
+    "similarity_boost": 0.75,
+    "language_code": "en"
+  },
+  "timestamps": [
+    {
+      "characters": [
+        "T",
+        "h",
+        "i",
+        "s",
+        " ",
+        "i",
+        "s",
+        " ",
+        "w",
+        "h",
+        "y",
+        " ",
+        "w",
+        "e"
+      ],
+      "character_start_times_seconds": [
+        0,
+        0.15,
+        0.18,
+        0.21,
+        0.24,
+        0.32,
+        0.36,
+        0.4,
+        0.48,
+        0.56,
+        0.64,
+        0.72,
+        0.8,
+        0.88
+      ],
+      "character_end_times_seconds": [
+        0.15,
+        0.18,
+        0.21,
+        0.24,
+        0.32,
+        0.36,
+        0.4,
+        0.48,
+        0.56,
+        0.64,
+        0.72,
+        0.8,
+        0.88,
+        0.96
+      ]
+    },
+    {
+      "characters": [
+        " ",
+        "b",
+        "u",
+        "i",
+        "l",
+        "t",
+        " ",
+        "A",
+        "c",
+        "t",
+        "e",
+        "k",
+        "o"
+      ],
+      "character_start_times_seconds": [
+        0.96,
+        1.08,
+        1.1039999999999999,
+        1.128,
+        1.152,
+        1.176,
+        1.2,
+        1.3599999999999999,
+        1.467,
+        1.573,
+        1.68,
+        1.813,
+        1.947
+      ],
+      "character_end_times_seconds": [
+        1.08,
+        1.1039999999999999,
+        1.128,
+        1.152,
+        1.176,
+        1.2,
+        1.3599999999999999,
+        1.467,
+        1.573,
+        1.68,
+        1.813,
+        1.947,
+        2.08
+      ]
+    },
+    {
+      "characters": [
+        "."
+      ],
+      "character_start_times_seconds": [
+        2.08
+      ],
+      "character_end_times_seconds": [
+        2.4
+      ]
+    }
+  ]
+}
