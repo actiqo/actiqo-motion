@@ -148,3 +148,8 @@ Caps per shot: max 2 paid videos, max 3 keyframes. No Standard Veo, no 4K. **Lea
 8. **No version number** in the commercial.
 9. Commit planning files to `production/d05-launch-package`, excluding unrelated untracked files.
 10. Priorities: the flagship commercial **and** six landscape gallery images (Product Hunt, Uneed, BetaList, AlternativeTo). Objective: customer acquisition.
+
+## 10. Execution log (2026-12-03)
+- **Android: VERIFIED public.** Google Play US listing (`com.actiqo.app`, fetched 2026-12-03 16:1x UTC) shows "ACTIQO: Kids Activity Planner", an **Install** button, version **4.0.1**, "Updated on Nov 27, 2026" and no early-access/beta/testing label. End card: **"iPhone, Android and the web."** Re-check before publishing.
+- **S1 16:9 keyframe: BLOCKED, no charge.** fal returned `403 User is locked. Reason: Exhausted balance` at submit. The ledger records it as `rejected` at $0 (it doesn't count against caps). Production spend is still **$0.00**.
+- **Voice auditions: not attempted.** They also route through fal. Per the standing rule, there are no further fal requests and no billing/key troubleshooting until the owner says the balance is funded. Both approved steps resume unchanged afterwards (prompt `s1_kitchen_hook.json`, sha 8379153f95e5).
