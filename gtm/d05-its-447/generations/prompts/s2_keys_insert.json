@@ -1,6 +1,6 @@
 {
   "shot": "S2",
-  "status": "STATUS: keyframe APPROVED by owner 2026-12-03 (part of the $0.75 five-keyframe set). Motion NOT approved.",
+  "status": "Keyframe APPROVED. Motion APPROVED by owner 2026-12-03 (Veo 3.1 Fast silent).",
   "use": "~1.0 s motivated insert under \"Practice starts at five.\" Vertical uses a centred crop (QA for softness; 9:16 regen only as contingency).",
   "keyframe": {
     "endpoint": "fal-ai/nano-banana-pro/edit",
@@ -25,7 +25,7 @@
       "resolution": "1080p",
       "duration": "4s",
       "generate_audio": false,
-      "prompt": "Horizontal 16:9, realistic footage at real-time speed. The hand in the oatmeal sweater cuff quickly lifts the key ring off the hook, the keys jingle and swing, and the hand exits frame right; then the same hand reaches back in and grabs the handle of the soccer duffel and lifts it out of frame. Only the hand and forearm ever appear, no face or body. Natural, brisk, slightly hurried motion. Camera locked off.",
+      "prompt": "Horizontal 16:9, realistic footage at real-time speed. The hand in the oatmeal sweater cuff quickly lifts the key ring off the hook, the keys jingle and swing, and the hand exits frame right; then the same hand reaches back in and grabs the handle of the soccer duffel and lifts it out of frame. Only the hand and forearm ever appear, no face or body. Natural, brisk, slightly hurried motion. Camera locked off. No text, logos or brand marks anywhere; natural hands with five fingers; no morphing objects.",
       "negative_prompt": "text on screen, readable phone or laptop screen, captions, subtitles, logos, labels, brand names, watermark, extra people, face changing, identity drift, wardrobe change, extra fingers, deformed hands, objects morphing, exaggerated expressions, mugging, laughing, fast camera move, cut, zoom, slow motion, lighting change"
     }
   },

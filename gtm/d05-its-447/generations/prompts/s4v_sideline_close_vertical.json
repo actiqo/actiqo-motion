@@ -1,6 +1,6 @@
 {
   "shot": "S4v",
-  "status": "STATUS: keyframe APPROVED by owner 2026-12-03 (part of the $0.75 five-keyframe set). Motion NOT approved.",
+  "status": "Keyframe APPROVED. Motion APPROVED by owner 2026-12-03 (Veo 3.1 Fast silent).",
   "use": "9:16 master close, composed independently.",
   "keyframe": {
     "endpoint": "fal-ai/nano-banana-pro/edit",
@@ -25,7 +25,7 @@
       "resolution": "1080p",
       "duration": "6s",
       "generate_audio": false,
-      "prompt": "Vertical 9:16, realistic cinematic footage at real-time speed, same woman, same framing. She watches the practice, eyes following the play, smile slowly widening, a small relaxed breath. Hands stay in pockets. Soft golden backlight, blurred children moving behind. Very slow drift.",
+      "prompt": "Vertical 9:16, realistic cinematic footage at real-time speed, same woman, same framing. She watches the practice, eyes following the play, smile slowly widening, a small relaxed breath. Hands stay in pockets. Soft golden backlight, blurred children moving behind. Very slow drift. No text, logos or brand marks anywhere; natural hands with five fingers; no morphing objects.",
       "negative_prompt": "text on screen, readable phone or laptop screen, captions, subtitles, logos, labels, brand names, watermark, extra people, face changing, identity drift, wardrobe change, extra fingers, deformed hands, objects morphing, exaggerated expressions, mugging, laughing, fast camera move, cut, zoom, slow motion, lighting change"
     }
   },

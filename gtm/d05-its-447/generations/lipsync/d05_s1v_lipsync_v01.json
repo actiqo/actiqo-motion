@@ -1,0 +1,14 @@
+{
+  "ts": "2026-12-03T19:03:16.491Z",
+  "production": "d05-its-447",
+  "shot": "s1v",
+  "kind": "lipsync",
+  "endpoint": "fal-ai/sync-lipsync/v2/pro",
+  "est_usd": 0.267,
+  "video": "generations/lipsync_in/s1v_from0p5_3p2.mp4",
+  "audio": "audio/lipsync/d05_s1_alex_L1_3p2.wav",
+  "status": "completed",
+  "request_id": "01a23d4a-1bb1-7c53-990f-889d2fac0aaa",
+  "sync_mode": "cut_off",
+  "output": "generations/lipsync/d05_s1v_lipsync_v01.mp4"
+}

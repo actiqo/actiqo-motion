@@ -28,7 +28,11 @@ const rejected = new Set(ledger.filter((e) => e.status === 'rejected').map((e) =
 const prior = ledger.filter((e) => e.production === prod && e.kind === 'lipsync' && e.status === 'submitted' && !rejected.has(e.ts)).length;
 if (prior >= L.max_passes) die(`cap: ${prior} lip-sync pass(es) already for ${prod} (max ${L.max_passes}). Stop and report.`);
 const est = +(perMin * dv / 60).toFixed(3);
-console.log(`${prod} · lipsync · ${endpoint}\nvideo ${vRel} (${dv}s) · audio ${aRel} (${da}s) · sync_mode cut_off\nestimated cost: $${est} ($${perMin}/min list) · prior passes ${prior}/${L.max_passes}\n→ ${outRel}`);
+// optional production-wide USD ceiling (same rule as generate.mjs); --shot=<id> labels the ledger entry (default 's2' = D04 history)
+const SHOT = (args.find((a) => a.startsWith('--shot=')) ?? '--shot=s2').split('=')[1];
+const prodSpent = ledger.filter((e) => e.production === prod && !rejected.has(e.ts) && (e.kind === 'tts' ? e.status === 'completed' : e.status === 'submitted')).reduce((a, e) => a + (e.est_usd || 0), 0);
+if (B.max_total_usd != null && prodSpent + est > B.max_total_usd + 1e-9) die(`production cap: $${prodSpent.toFixed(2)} spent + $${est} > max_total_usd $${B.max_total_usd}. Stop and report.`);
+console.log(`${prod} · lipsync · ${endpoint}\nvideo ${vRel} (${dv}s) · audio ${aRel} (${da}s) · sync_mode cut_off\nestimated cost: $${est} ($${perMin}/min list) · prior passes ${prior}/${L.max_passes} · production spend $${prodSpent.toFixed(2)}${B.max_total_usd != null ? ' of $' + B.max_total_usd : ''} · shot ${SHOT}\n→ ${outRel}`);
 if (!confirm) { console.log('DRY RUN: nothing uploaded or sent. Re-run with --confirm-spend.'); process.exit(0); }
 const KEY = process.env.FAL_KEY ?? die('FAL_KEY not set');
 const H = { Authorization: `Key ${KEY}` };
@@ -45,7 +49,7 @@ const upload = async (f, type) => {
 };
 const video_url = await upload(V, 'video/mp4'); const audio_url = await upload(A, 'audio/wav');
 const input = { video_url, audio_url, sync_mode: 'cut_off' };
-const entry = { ts: new Date().toISOString(), production: prod, shot: 's2', kind: 'lipsync', endpoint, est_usd: est, video: vRel, audio: aRel, status: 'submitted' };
+const entry = { ts: new Date().toISOString(), production: prod, shot: SHOT, kind: 'lipsync', endpoint, est_usd: est, video: vRel, audio: aRel, status: 'submitted' };
 appendFileSync(LEDGER, JSON.stringify(entry) + '\n');
 const sub = await fetch(`https://queue.fal.run/${endpoint}`, { method: 'POST', headers: { ...H, 'Content-Type': 'application/json' }, body: JSON.stringify(input) });
 if (!sub.ok) { const t = (await sub.text()).slice(0, 400); appendFileSync(LEDGER, JSON.stringify({ ...entry, status: 'rejected', http: sub.status, est_usd: 0, note: 'refused at submit; no job, no charge' }) + '\n'); die(`submit failed ${sub.status}: ${t}`); }

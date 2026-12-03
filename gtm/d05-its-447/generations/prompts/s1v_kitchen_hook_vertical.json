@@ -1,6 +1,6 @@
 {
   "shot": "S1v",
-  "status": "STATUS: keyframe APPROVED by owner 2026-12-03 (part of the $0.75 five-keyframe set). Motion NOT approved.",
+  "status": "Keyframe APPROVED. Motion APPROVED by owner 2026-12-03 (Veo 3.1 Fast silent, 6 s; lip-sync on the first 3.2 s).",
   "use": "9:16 master 0.0\u20134.0 s, composed independently (not a crop).",
   "keyframe": {
     "endpoint": "fal-ai/nano-banana-pro/edit",
@@ -25,7 +25,7 @@
       "resolution": "1080p",
       "duration": "6s",
       "generate_audio": false,
-      "prompt": "Vertical 9:16, realistic cinematic footage at real-time speed, same woman, same kitchen, same framing as the photo. She stops typing, turns toward the phone on the counter and says one short questioning sentence. She listens; her face settles into a small, frozen realisation, a slow blink, a glance off screen as if at a clock, then she exhales and starts to move. Subtle natural performance, consistent face and hands, no readable screens. Camera almost locked off.",
+      "prompt": "Vertical 9:16, realistic cinematic footage at real-time speed, same woman, same kitchen, same framing as the photo. In the first two seconds she stops typing, turns her head toward the phone lying on the counter and asks one short, quick question. Then her lips stay closed: she listens to the reply coming from the phone, very still. Her face settles into a small, frozen realisation: a slow blink, eyes drifting off screen to the left as if checking a clock. Near the end she exhales gently through her nose. Understated, natural, believable performance, no exaggerated expressions. Face, hair, sweater and hands consistent; nothing on the laptop or phone screen visible; no text or logos. Camera locked off on a tripod with a very slow, barely perceptible push-in.",
       "negative_prompt": "text on screen, readable phone or laptop screen, captions, subtitles, logos, labels, brand names, watermark, extra people, face changing, identity drift, wardrobe change, extra fingers, deformed hands, objects morphing, exaggerated expressions, mugging, laughing, fast camera move, cut, zoom, slow motion, lighting change"
     }
   },

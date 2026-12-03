@@ -63,10 +63,13 @@ function keys(t0) { // small key ring: inharmonic metal tines + ticks, 6 hits ov
 function zip(t0, dur = 0.42) { const n = S(dur), x = new Float32Array(n); for (let i = 0; i < n; i++) x[i] = noise(); hp1(x, 1400); lp1(x, 5200);
   let ph = 0; for (let i = 0; i < n; i++) { const t = i / SR, rate = 45 + 30 * (t / dur); ph += rate / SR; const teeth = 0.55 + 0.45 * Math.sign(Math.sin(TAU * ph)); const env = Math.min(1, t / 0.02) * Math.min(1, (n - i) / S(0.05)); const v = x[i] * teeth * env * 0.11; add(sfx, S(t0) + i, v * 0.9, v); } }
 function click(t0, amp, body = 900) { for (let i = 0; i < S(0.03); i++) { const t = i / SR; const v = (i < S(0.006) ? noise() * (1 - i / S(0.006)) : 0) * amp + Math.sin(TAU * body * t) * Math.exp(-t / 0.008) * amp * 0.5; add(sfx, S(t0) + i, v, v); } }
+function bag(t0) { // nylon duffel grabbed + lifted: soft fabric swish (band-limited noise) and a low handle thump
+  const n = S(0.45), x = new Float32Array(n); for (let i = 0; i < n; i++) x[i] = noise(); hp1(x, 400); lp1(x, 2600); lp1(x, 2600);
+  for (let i = 0; i < n; i++) { const t = i / SR, env = Math.min(1, t / 0.06) * Math.exp(-t / 0.16); const v = x[i] * env * 0.09 + Math.sin(TAU * 95 * t) * Math.exp(-t / 0.05) * 0.05 * (t < 0.12 ? 1 : 0); add(sfx, S(t0) + i, v, v * 0.95); } }
 const lid = (t0) => { click(t0, 0.09, 1100); click(t0 + 0.07, 0.07, 950); };
 roomTone(0, T.settle + 0.45, -50);
 for (const c of CUES) {
-  if (c.id === 'keys') keys(c.at); if (c.id === 'zip') zip(c.at); if (c.id === 'lid') lid(c.at);
+  if (c.id === 'keys') keys(c.at); if (c.id === 'bag') bag(c.at); if (c.id === 'zip') zip(c.at); if (c.id === 'lid') lid(c.at);
   if (c.id === 'phone_tick') click(c.at, 0.035, 2400);
   if (UI[c.id]) place(sfx, UI[c.id], c.at, 0.55);
   if (c.id === 'saved_soft') place(sfx, SAVED, c.at, 0.22);
@@ -111,13 +114,14 @@ for (let i = 0; i < N; i++) { const g = bedGain(i / SR); bed[0][i] *= g; bed[1][
 function writeWav(path, b) { const data = Buffer.alloc(N * 6); for (let i = 0; i < N; i++) for (let c = 0; c < 2; c++) { let v = Math.round(Math.max(-1, Math.min(1, b[c][i])) * 8388607 + (rnd() - rnd())); data.writeIntLE(Math.max(-8388608, Math.min(8388607, v)), (i * 2 + c) * 3, 3); }
   const h = Buffer.alloc(44); h.write('RIFF', 0); h.writeUInt32LE(36 + data.length, 4); h.write('WAVEfmt ', 8); h.writeUInt32LE(16, 16); h.writeUInt16LE(1, 20); h.writeUInt16LE(2, 22); h.writeUInt32LE(SR, 24); h.writeUInt32LE(SR * 6, 28); h.writeUInt16LE(6, 32); h.writeUInt16LE(24, 34); h.write('data', 36); h.writeUInt32LE(data.length, 40); writeFileSync(path, Buffer.concat([h, data])); }
 const sum = (...bs) => { const o = buf(); for (const b of bs) for (let c = 0; c < 2; c++) for (let i = 0; i < N; i++) o[c][i] += b[c][i]; return o; };
+function writeWavStem(n, b) { writeWav(join(OUT, `stem_${process.env.CUT ?? 'full'}_${n}.wav`), b); }
 writeWavStem('vox', vox); writeWavStem('sfx', sfx); writeWavStem('bed', bed);
-function writeWavStem(n, b) { writeWav(join(OUT, `stem_${n}.wav`), b); }
 const lufs = (f) => { const o = execFileSync('ffmpeg', ['-nostdin', '-hide_banner', '-i', f, '-af', 'ebur128=peak=true', '-f', 'null', '-'], { stdio: ['ignore', 'pipe', 'pipe'] }).toString() + ''; return o; };
 const meas = (f) => { const r = execFileSync('bash', ['-c', `ffmpeg -nostdin -hide_banner -i "${f}" -af ebur128=peak=true -f null - 2>&1 | tail -20`]).toString(); return { I: +r.match(/I:\s+(-?[\d.]+) LUFS/)[1], TP: +r.match(/Peak:\s+(-?[\d.]+) dBFS/)[1] }; };
+const CUT = process.env.CUT ?? 'full';
 for (const [name, b] of [['full', sum(vox, sfx, bed)], ['musicfree', sum(vox, sfx)]]) {
-  const pre = join(OUT, `d05_${name}_pre.wav`), fin = join(OUT, `d05_${name}.wav`); writeWav(pre, b);
+  const pre = join(OUT, `d05_${CUT}_${name}_pre.wav`), fin = join(OUT, `d05_${CUT}_${name}.wav`); writeWav(pre, b);
   let g = 0; for (let it = 0; it < 4; it++) { execFileSync('ffmpeg', ['-nostdin', '-v', 'error', '-y', '-i', pre, '-af', `volume=${g.toFixed(2)}dB,aresample=192000,alimiter=limit=${db(-2.0).toFixed(4)}:attack=2:release=60:level=disabled,aresample=48000`, '-c:a', 'pcm_s24le', fin]);
     const m = meas(fin); console.log(`${name} pass ${it}: gain ${g.toFixed(2)} dB → I ${m.I} LUFS, TP ${m.TP} dBTP`); if (Math.abs(m.I + 14) < 0.3) break; g += -14 - m.I; }
 }
-console.log(`DUR ${DUR}s · voices ${VOICE.length} · cues ${CUES.length}`);
+console.log(`CUT ${process.env.CUT ?? 'full'} · DUR ${DUR}s · voices ${VOICE.length} · cues ${CUES.length}`);

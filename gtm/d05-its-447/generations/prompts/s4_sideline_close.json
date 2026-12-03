@@ -1,6 +1,6 @@
 {
   "shot": "S4",
-  "status": "STATUS: keyframe APPROVED by owner 2026-12-03 (part of the $0.75 five-keyframe set). Motion NOT approved.",
+  "status": "Keyframe APPROVED. Motion APPROVED by owner 2026-12-03 (Veo 3.1 Fast silent).",
   "use": "16:9 27\u201332 s: \"Less coordinating. More being there.\" Same parent, same day, present at practice.",
   "keyframe": {
     "endpoint": "fal-ai/nano-banana-pro/edit",
@@ -25,7 +25,7 @@
       "resolution": "1080p",
       "duration": "6s",
       "generate_audio": false,
-      "prompt": "Horizontal 16:9, realistic cinematic footage at real-time speed, same woman, same framing. She watches the practice, her eyes follow the play from left to right, her smile slowly widens at something a child does off screen, and she lets out a small relaxed breath. Hands stay in her pockets. Gentle breeze in her hair, soft golden backlight, children softly moving in the blurred background. Camera on a very slow lateral drift.",
+      "prompt": "Horizontal 16:9, realistic cinematic footage at real-time speed, same woman, same framing. She watches the practice, her eyes follow the play from left to right, her smile slowly widens at something a child does off screen, and she lets out a small relaxed breath. Hands stay in her pockets. Gentle breeze in her hair, soft golden backlight, children softly moving in the blurred background. Camera on a very slow lateral drift. No text, logos or brand marks anywhere; natural hands with five fingers; no morphing objects.",
       "negative_prompt": "text on screen, readable phone or laptop screen, captions, subtitles, logos, labels, brand names, watermark, extra people, face changing, identity drift, wardrobe change, extra fingers, deformed hands, objects morphing, exaggerated expressions, mugging, laughing, fast camera move, cut, zoom, slow motion, lighting change"
     }
   },

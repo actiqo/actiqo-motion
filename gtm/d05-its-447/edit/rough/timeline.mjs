@@ -24,6 +24,9 @@ const clip = (id, k, sp, at, cap) => ({ id, file: VOF[k], src: [r3(Math.max(0, s
 // ---- the cut (16:9 and 9:16 share every time) ----
 const T = {}; const V = []; const SH = []; const CAP = []; const HEAD = []; const SFX = [];
 let t = 0;
+const CUT = process.env.CUT ?? 'full'; // full (flagship 45.7 s) | 30 | 15 | 6
+const atv = (want) => r3(Math.max(want, (V.at(-1)?.end ?? 0) + 0.10));
+if (CUT === 'full') {
 // HOOK · kitchen, 4:47 PM. Alex L1, Jordan on speaker, the frozen beat.
 const l1 = speech('L1'); T.l1 = 0.30; V.push(clip('L1', 'L1', l1, T.l1, 'Wait. You’re picking her up, right?'));
 const j = speech('J'); T.j = r3(V[0].end + 0.32); V.push(clip('J', 'J', j, T.j, '“I thought you were.”'));
@@ -38,7 +41,7 @@ T.i3 = r3(V.at(-1).end + 0.06); V.push(clip('L2c', 'L2', p3, T.i3 + 0.05, 'And a
 SH.push({ id: 's2', kind: 'still', key: 'S2', t0: T.i1, t1: T.i2, push: [1.04, 1.10], focus: 'keys' },
         { id: 's3a', kind: 'still', key: 'S3', t0: T.i2, t1: T.i3, push: [1.05, 1.11], focus: 'left' },
         { id: 's3b', kind: 'still', key: 'S3', t0: T.i3, t1: r3(V.at(-1).end + 0.25 + 0.60), push: [1.10, 1.17], focus: 'right' }); // runs under the canvas fade (dissolve, no flash)
-SFX.push({ id: 'keys', at: r3(T.i1 + 0.05) }, { id: 'zip', at: r3(T.i2 + 0.55) }, { id: 'lid', at: r3(T.i3 + 1.35) });
+SFX.push({ id: 'bag', at: r3(T.i1 + 0.40) }, { id: 'zip', at: r3(T.i2 + 1.05) }, { id: 'lid', at: r3(T.i3 + 0.95) }); // S2 clip from 1.9 s: hand grabs + lifts the duffel
 // THE SETTLE · room tone falls away, brand canvas breathes, the bed resolves (relief)
 T.settle = r3(V.at(-1).end + 0.25); T.reveal = r3(T.settle + 0.55);
 SFX.push({ id: 'roomtone_out', at: T.settle });
@@ -81,6 +84,64 @@ SFX.push({ id: 'field', t0: T.side, t1: T.end });
 const n5 = speech('N5'); V.push(clip('N5', 'N5', n5, T.end + 0.30, 'Get started free at getactiqo.com'));
 T.dur = r3(Math.max(V.at(-1).end + 0.9, T.end + 3.8));
 SFX.push({ id: 'saved_cue', at: r3(T.end + 0.05) });
+} else {
+  // ---- cutdowns: same assets, ACTIQO earlier. Alex line 1 always at 0.30 s on S1 (matches the lip-sync).
+  const l1 = speech('L1'); T.l1 = 0.30; V.push(clip('L1', 'L1', l1, T.l1, 'Wait. You’re picking her up, right?'));
+  SFX.push({ id: 'roomtone', t0: 0, t1: null });
+  if (CUT === '6') {
+    T.beatEnd = r3(V[0].end + 0.05); SH.push({ id: 's1', kind: 'still', key: 'S1', t0: 0, t1: T.beatEnd, push: [1.0, 1.04] });
+    T.settle = T.beatEnd; T.reveal = T.beatEnd; T.assigned = T.beatEnd;
+    SH.push({ id: 'assigned', kind: 'ui', src: 'sel04_gp_assign_jordan.mp4', ms: 9.62, t0: T.assigned, t1: r3(T.assigned + 1.15) });
+    HEAD.push({ t0: T.assigned, t1: r3(T.assigned + 1.15), txt: 'Everyone knows who’s driving.' });
+    SFX.push({ id: 'roomtone_out', at: T.settle }, { id: 'saved_soft', at: r3(T.assigned + 0.05) });
+    T.side = r3(T.assigned + 1.15); T.end = T.side; T.dur = 6.0; SFX.push({ id: 'saved_cue', at: r3(T.end + 0.05) });
+  } else {
+    const j = speech('J'); T.j = r3(V[0].end + (CUT === '15' ? 0.22 : 0.30)); V.push(clip('J', 'J', j, T.j, '“I thought you were.”'));
+    SFX.push({ id: 'phone_tick', at: r3(T.j - 0.08) });
+    T.beatEnd = r3(V[1].end + (CUT === '30' ? 0.35 : 0.15));
+    SH.push({ id: 's1', kind: 'still', key: 'S1', t0: 0, t1: T.beatEnd, push: [1.0, 1.05] });
+    if (CUT === '30') {
+      const p1 = span('L2', 'Practice', 'five.');
+      T.i1 = T.beatEnd; V.push(clip('L2a', 'L2', p1, T.i1 + 0.08, 'Practice starts at five.'));
+      SH.push({ id: 's2', kind: 'still', key: 'S2', t0: T.i1, t1: r3(V.at(-1).end + 0.15 + 0.40), push: [1.04, 1.09], focus: 'keys' });
+      SFX.push({ id: 'bag', at: r3(T.i1 + 0.40) });
+      T.settle = r3(V.at(-1).end + 0.15);
+    } else T.settle = r3(T.beatEnd);
+    T.reveal = r3(T.settle + (CUT === '30' ? 0.40 : 0.25)); SFX.push({ id: 'roomtone_out', at: T.settle });
+    // Home: no narration here (time); the wordmark + differentiation headline identify ACTIQO
+    T.homeEnd = r3(T.reveal + (CUT === '30' ? 2.4 : 1.15));
+    SH.push({ id: 'home', kind: 'ui', src: 'sel01_home_reveal.mp4', ms: 0.0, t0: T.reveal, t1: T.homeEnd, desktop: 'd05_d_home.png' });
+    HEAD.push({ t0: T.reveal, t1: T.homeEnd, txt: CUT === '30' ? 'Your calendar knows when. ACTIQO handles everything around it.' : 'Your calendar knows when. ACTIQO handles the rest.' });
+    // Game Plan with N2 (whole line)
+    const n2 = speech('N2'); T.gp0 = T.homeEnd;
+    V.push(clip('N2', 'N2', n2, atv(T.gp0 + 0.10), 'Everyone knows when to leave, who’s driving, and what needs to come along.'));
+    const gpLen = r3(V.at(-1).end - T.gp0 + 0.15);
+    const g1 = r3(gpLen * 0.24), g2 = r3(gpLen * 0.40), g3 = r3(gpLen - g1 - g2);
+    SH.push({ id: 'gpBefore', kind: 'ui', src: 'sel03_gp_before.mp4', ms: 2.55, t0: T.gp0, t1: r3(T.gp0 + g1) },
+            { id: 'picker', kind: 'ui', src: 'sel04_gp_assign_jordan.mp4', ms: 1.05, t0: r3(T.gp0 + g1), t1: r3(T.gp0 + g1 + g2) },
+            { id: 'assigned', kind: 'ui', src: 'sel04_gp_assign_jordan.mp4', ms: 9.60, t0: r3(T.gp0 + g1 + g2), t1: r3(T.gp0 + gpLen) });
+    HEAD.push({ t0: T.gp0, t1: r3(T.gp0 + g1), txt: 'When to leave.' }, { t0: r3(T.gp0 + g1), t1: r3(T.gp0 + g1 + g2), txt: 'Who’s driving.' }, { t0: r3(T.gp0 + g1 + g2), t1: r3(T.gp0 + gpLen), txt: 'What to bring.' });
+    SFX.push({ id: 'tap_select', at: r3(T.gp0 + g1 + (1.99 - 1.05)) }, { id: 'saved_soft', at: r3(T.gp0 + g1 + g2 + 0.05) });
+    T.prodEnd = r3(T.gp0 + gpLen);
+    if (CUT === '30') {
+      const n3 = speech('N3'); T.costs = T.prodEnd;
+      V.push(clip('N3', 'N3', n3, atv(T.costs + 0.15), 'And over time, see where your family’s time, money and energy go, so you can decide what’s worth it.'));
+      const nl = r3(V.at(-1).end - T.costs + 0.20), c1 = r3(nl * 0.34), c2 = r3(nl * 0.32), c3 = r3(nl - c1 - c2);
+      SH.push({ id: 'costs', kind: 'ui', src: 'sel09_costs_time.mp4', ms: 0.30, t0: T.costs, t1: r3(T.costs + c1) },
+              { id: 'checkin', kind: 'ui', src: 'sel07_checkin.mp4', ms: 2.55, t0: r3(T.costs + c1), t1: r3(T.costs + c1 + c2) },
+              { id: 'insights', kind: 'ui', src: 'sel08_insights_read.mp4', ms: 0.0, t0: r3(T.costs + c1 + c2), t1: r3(T.costs + nl) });
+      HEAD.push({ t0: T.costs, t1: r3(T.costs + c1), txt: 'Where the time and money go.' }, { t0: r3(T.costs + c1), t1: r3(T.costs + c1 + c2), txt: 'How it went.' }, { t0: r3(T.costs + c1 + c2), t1: r3(T.costs + nl), txt: 'You decide what’s worth it.' });
+      for (const k of [3.18, 4.12]) SFX.push({ id: 'tap_select', at: r3(T.costs + c1 + k - 2.55) });
+      T.prodEnd = r3(T.costs + nl);
+    }
+    T.side = T.prodEnd;
+    if (CUT === '30') { const n4 = speech('N4'); V.push(clip('N4', 'N4', n4, atv(T.side + 0.35), 'Less coordinating. More being there.')); T.end = r3(V.at(-1).end + 0.35); SH.push({ id: 's4', kind: 'still', key: 'S4', t0: T.side, t1: T.end, push: [1.0, 1.05] }); SFX.push({ id: 'field', t0: T.side, t1: T.end }); }
+    else T.end = T.side;
+    const n5 = speech('N5'); V.push(clip('N5', 'N5', n5, T.end + (CUT === '15' ? 0.07 : 0.12), 'Get started free at getactiqo.com'));
+    T.dur = CUT === '15' ? 15.0 : 30.0; if (V.at(-1).end + 0.2 > T.dur) T.dur = r3(V.at(-1).end + 0.2);
+    SFX.push({ id: 'saved_cue', at: r3(T.end + 0.05) });
+  }
+}
 for (const v of V) CAP.push({ t0: v.at, t1: v.end, txt: v.cap, speaker: v.id[0] === 'L' ? 'alex' : v.id === 'J' ? 'jordan' : 'narr' });
 
 export const DUR = T.dur; export const TIMES = T; export const VOICE = V; export const SHOTS = SH; export const CAPS = CAP; export const HEADS = HEAD; export const CUES = SFX;

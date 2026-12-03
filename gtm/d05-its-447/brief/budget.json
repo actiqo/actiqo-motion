@@ -1,6 +1,6 @@
 {
   "production": "d05-its-447",
-  "note": "ACTIQO 4.0 flagship commercial 'It's 4:47'. CAP APPROVED by owner 2026-12-03: $6.50 hard maximum. Authorised so far: S1 16:9 keyframe ($0.15) + Alex voice auditions (~$0.03). Every other paid call needs explicit owner approval at a review gate. --confirm-spend still required per call.",
+  "note": "ACTIQO 4.0 flagship commercial 'It's 4:47'. CAP APPROVED by owner 2026-12-03: $6.50 hard maximum. Authorised so far: S1 16:9 keyframe ($0.15) + Alex voice auditions (~$0.03). Every other paid call needs explicit owner approval at a review gate. --confirm-spend still required per call. 2026-12-03: motion (7 Veo Fast silent clips) + 2 lip-sync passes APPROVED, est $4.33.",
   "max_total_usd": 6.5,
   "max_paid_video_per_shot": 2,
   "max_keyframes_per_character": 3,
@@ -31,5 +31,10 @@
     "fal-ai/sync-lipsync/v2/pro": {
       "per_minute": 5.0
     }
+  },
+  "lipsync": {
+    "endpoint": "fal-ai/sync-lipsync/v2/pro",
+    "max_passes": 2,
+    "approved": "2026-12-03: owner approved motion + lip-sync up to $4.47. Two passes (S1 16:9, S1v 9:16), each on the first 3.2 s only (Alex line 1). Re-roll only for a material defect, inside the $6.50 cap."
   }
 }

@@ -1,0 +1,577 @@
+{
+  "production": "D05 · It's 4:47 · ACTIQO flagship commercial",
+  "generated": "2026-12-03T19:39:37.586Z",
+  "built_on_commit": "4288c9f",
+  "product_source": "actiqo/actiqo@8b4a7a4f0 (ACTIQO 4.0.1), real UI captured from an isolated QA build with a synthetic family",
+  "published": false,
+  "spend": {
+    "total_usd": 5.4519,
+    "cap_usd": 6.5,
+    "by_kind": {
+      "tts": 0.0677,
+      "keyframe": 1.05,
+      "draft": 3.8,
+      "lipsync": 0.534
+    },
+    "calls": [
+      {
+        "kind": "tts",
+        "shot": "narration",
+        "endpoint": "elevenlabs/tts/eleven-v4",
+        "usd": 0.01024,
+        "request_id": "01a23cb0-4588-72a0-8937-30f108c8306c",
+        "output": "audio/auditions/d05_alex_audition_Jessica.wav"
+      },
+      {
+        "kind": "tts",
+        "shot": "narration",
+        "endpoint": "elevenlabs/tts/eleven-v4",
+        "usd": 0.01024,
+        "request_id": "01a23cb0-5b21-7e11-80cb-c8e3292d537b",
+        "output": "audio/auditions/d05_alex_audition_Matilda.wav"
+      },
+      {
+        "kind": "tts",
+        "shot": "narration",
+        "endpoint": "elevenlabs/tts/eleven-v4",
+        "usd": 0.01024,
+        "request_id": "01a23cb0-6e96-75c0-bcc9-c35beae9a6fb",
+        "output": "audio/auditions/d05_alex_audition_Laura.wav"
+      },
+      {
+        "kind": "keyframe",
+        "shot": "s1",
+        "endpoint": "fal-ai/nano-banana-pro/edit",
+        "usd": 0.15,
+        "request_id": "01a23caf-f8e1-79d3-8de7-5663c6fea7ef",
+        "output": "references/keyframes/d05_s1_kitchen_16x9_v01.png"
+      },
+      {
+        "kind": "keyframe",
+        "shot": "s1",
+        "endpoint": "fal-ai/nano-banana-pro/edit",
+        "usd": 0.15,
+        "request_id": "01a23d0f-994c-78e2-a77f-549e6ab94679",
+        "output": "references/keyframes/d05_s1_kitchen_16x9_v02.png"
+      },
+      {
+        "kind": "tts",
+        "shot": "narration",
+        "endpoint": "elevenlabs/tts/eleven-v4",
+        "usd": 0.0028,
+        "request_id": "01a23d2d-969b-7641-aae3-fabe9a31db25",
+        "output": "audio/vo/d05_alex_L1_matilda.wav"
+      },
+      {
+        "kind": "tts",
+        "shot": "narration",
+        "endpoint": "elevenlabs/tts/eleven-v4",
+        "usd": 0.00704,
+        "request_id": "01a23d2d-a478-7f72-ba1d-fd4e7196a0c0",
+        "output": "audio/vo/d05_alex_L2_matilda.wav"
+      },
+      {
+        "kind": "tts",
+        "shot": "narration",
+        "endpoint": "elevenlabs/tts/eleven-v4",
+        "usd": 0.00152,
+        "request_id": "01a23d2d-b469-7981-bd65-b9575b21f5b0",
+        "output": "audio/vo/jordan_audition/d05_jordan_Chris.wav"
+      },
+      {
+        "kind": "tts",
+        "shot": "narration",
+        "endpoint": "elevenlabs/tts/eleven-v4",
+        "usd": 0.00152,
+        "request_id": "01a23d2d-be28-7fe2-9fad-149d1b904874",
+        "output": "audio/vo/jordan_audition/d05_jordan_Eric.wav"
+      },
+      {
+        "kind": "tts",
+        "shot": "narration",
+        "endpoint": "elevenlabs/tts/eleven-v4",
+        "usd": 0.00152,
+        "request_id": "01a23d2d-cc3a-7b00-bfe2-112b9f6ee346",
+        "output": "audio/vo/jordan_audition/d05_jordan_Liam.wav"
+      },
+      {
+        "kind": "tts",
+        "shot": "narration",
+        "endpoint": "elevenlabs/tts/eleven-v4",
+        "usd": 0.00256,
+        "request_id": "01a23d2d-dcc6-7151-be8a-11d65982ec6f",
+        "output": "audio/vo/d05_narr_N1_sarah.wav"
+      },
+      {
+        "kind": "tts",
+        "shot": "narration",
+        "endpoint": "elevenlabs/tts/eleven-v4",
+        "usd": 0.00592,
+        "request_id": "01a23d2d-ec8d-7f91-bb3c-a276087bf83a",
+        "output": "audio/vo/d05_narr_N2_sarah.wav"
+      },
+      {
+        "kind": "keyframe",
+        "shot": "s1v",
+        "endpoint": "fal-ai/nano-banana-pro/edit",
+        "usd": 0.15,
+        "request_id": "01a23d2d-5450-7ae3-a294-008b3a0646eb",
+        "output": "references/keyframes/d05_s1v_kitchen_9x16_v01.png"
+      },
+      {
+        "kind": "tts",
+        "shot": "narration",
+        "endpoint": "elevenlabs/tts/eleven-v4",
+        "usd": 0.008,
+        "request_id": "01a23d2e-06eb-7e13-8ce3-f7fce3f5e5a4",
+        "output": "audio/vo/d05_narr_N3_sarah.wav"
+      },
+      {
+        "kind": "tts",
+        "shot": "narration",
+        "endpoint": "elevenlabs/tts/eleven-v4",
+        "usd": 0.00288,
+        "request_id": "01a23d2e-1466-78f0-94e4-824c4f5b1701",
+        "output": "audio/vo/d05_narr_N4_sarah.wav"
+      },
+      {
+        "kind": "tts",
+        "shot": "narration",
+        "endpoint": "elevenlabs/tts/eleven-v4",
+        "usd": 0.00344,
+        "request_id": "01a23d2e-21f5-7cf1-91fb-fe5194bcb683",
+        "output": "audio/vo/d05_narr_N5_cta_sarah.wav"
+      },
+      {
+        "kind": "keyframe",
+        "shot": "s2",
+        "endpoint": "fal-ai/nano-banana-pro/edit",
+        "usd": 0.15,
+        "request_id": "01a23d2e-4013-7182-8780-dcefc4fcb04e",
+        "output": "references/keyframes/d05_s2_keys_16x9_v01.png"
+      },
+      {
+        "kind": "keyframe",
+        "shot": "s3a",
+        "endpoint": "fal-ai/nano-banana-pro/edit",
+        "usd": 0.15,
+        "request_id": "01a23d2e-bd23-7a80-921d-9d6adf70d798",
+        "output": "references/keyframes/d05_s3_counter_16x9_v01.png"
+      },
+      {
+        "kind": "keyframe",
+        "shot": "s4",
+        "endpoint": "fal-ai/nano-banana-pro/edit",
+        "usd": 0.15,
+        "request_id": "01a23d2f-38e8-73b1-bdbf-4453f1edec4f",
+        "output": "references/keyframes/d05_s4_sideline_16x9_v01.png"
+      },
+      {
+        "kind": "keyframe",
+        "shot": "s4v",
+        "endpoint": "fal-ai/nano-banana-pro/edit",
+        "usd": 0.15,
+        "request_id": "01a23d2f-c94b-7162-8d78-77f86990f4ee",
+        "output": "references/keyframes/d05_s4v_sideline_9x16_v01.png"
+      },
+      {
+        "kind": "draft",
+        "shot": "s1",
+        "endpoint": "fal-ai/veo3.1/fast/image-to-video",
+        "usd": 0.6000000000000001,
+        "request_id": "01a23d44-2051-7682-b1ec-3eee3278293d",
+        "output": "generations/raw/s1/2026-12-03T18-56-44-086Z_draft.mp4"
+      },
+      {
+        "kind": "draft",
+        "shot": "s3b",
+        "endpoint": "fal-ai/veo3.1/fast/image-to-video",
+        "usd": 0.6000000000000001,
+        "request_id": "01a23d44-2095-7c33-959a-bf753e330b49",
+        "output": "generations/raw/s3b/2026-12-03T18-56-44-133Z_draft.mp4"
+      },
+      {
+        "kind": "draft",
+        "shot": "s1v",
+        "endpoint": "fal-ai/veo3.1/fast/image-to-video",
+        "usd": 0.6000000000000001,
+        "request_id": "01a23d45-e68d-7a33-9bb2-cd65386e6cc9",
+        "output": "generations/raw/s1v/2026-12-03T18-58-37-470Z_draft.mp4"
+      },
+      {
+        "kind": "draft",
+        "shot": "s4",
+        "endpoint": "fal-ai/veo3.1/fast/image-to-video",
+        "usd": 0.6000000000000001,
+        "request_id": "01a23d45-dd73-7e60-a808-ce85e5ccd28b",
+        "output": "generations/raw/s4/2026-12-03T18-58-38-057Z_draft.mp4"
+      },
+      {
+        "kind": "draft",
+        "shot": "s2",
+        "endpoint": "fal-ai/veo3.1/fast/image-to-video",
+        "usd": 0.4,
+        "request_id": "01a23d47-65c8-7771-9bd0-8c293893bfe3",
+        "output": "generations/raw/s2/2026-12-03T19-00-18-526Z_draft.mp4"
+      },
+      {
+        "kind": "draft",
+        "shot": "s4v",
+        "endpoint": "fal-ai/veo3.1/fast/image-to-video",
+        "usd": 0.6000000000000001,
+        "request_id": "01a23d47-739a-7470-9aed-a9a72f188207",
+        "output": "generations/raw/s4v/2026-12-03T19-00-22-013Z_draft.mp4"
+      },
+      {
+        "kind": "lipsync",
+        "shot": "s1",
+        "endpoint": "fal-ai/sync-lipsync/v2/pro",
+        "usd": 0.267,
+        "request_id": "01a23d47-285d-73b0-abbd-b7b03fb5245d",
+        "output": "generations/lipsync/d05_s1_lipsync_v01.mp4"
+      },
+      {
+        "kind": "draft",
+        "shot": "s3a",
+        "endpoint": "fal-ai/veo3.1/fast/image-to-video",
+        "usd": 0.4,
+        "request_id": "01a23d48-e76c-7df3-bc96-9df8afdc0cd0",
+        "output": "generations/raw/s3a/2026-12-03T19-01-57-251Z_draft.mp4"
+      },
+      {
+        "kind": "lipsync",
+        "shot": "s1v",
+        "endpoint": "fal-ai/sync-lipsync/v2/pro",
+        "usd": 0.267,
+        "request_id": "01a23d4a-1bb1-7c53-990f-889d2fac0aaa",
+        "output": "generations/lipsync/d05_s1v_lipsync_v01.mp4"
+      }
+    ]
+  },
+  "deliverables": [
+    {
+      "file": "FINAL.md",
+      "bytes": 4293,
+      "sha256": "831bcea27302de80e35f7a45bd0b996717c6483b077dc5bba9f1112768b17e39"
+    },
+    {
+      "file": "package.sh",
+      "bytes": 1937,
+      "sha256": "c04d9ae496f68cf9ee9b7beeac38dc23613c6f4ed682ada310dc9df12bc8d115"
+    },
+    {
+      "file": "qa/QA_REVIEW.md",
+      "bytes": 4853,
+      "sha256": "d2717895dcdd0229914cfc86826eeab1c2db605f62cef9d184ebb19c9ec1d16f"
+    },
+    {
+      "file": "qa/QA_TECH.md",
+      "bytes": 2092,
+      "sha256": "f24dd0559f87653ecc0bb97e5c7018f75fab0ecd9025082b45c396290c9e2b43"
+    },
+    {
+      "file": "qa/qa.mjs",
+      "bytes": 2555,
+      "sha256": "aed2a6fd446590b0f5715df20199bb56f34b8c98fcc9c831d6b22db2f9498094"
+    },
+    {
+      "file": "qa/sheets/ACTIQO_D05_Its447_15s_9x16_hookA.jpg",
+      "bytes": 58480,
+      "sha256": "924e76f8043e15d288a31e4d1f9e47022e1612c3e75178397a3fa54945518aac",
+      "image": "1620x480"
+    },
+    {
+      "file": "qa/sheets/ACTIQO_D05_Its447_15s_9x16_hookB.jpg",
+      "bytes": 58932,
+      "sha256": "5253aedeb14542174db7903c79b0d683ef67afbb8461b125d609cfc3fa482eaa",
+      "image": "1620x480"
+    },
+    {
+      "file": "qa/sheets/ACTIQO_D05_Its447_15s_9x16_hookC.jpg",
+      "bytes": 59070,
+      "sha256": "cef3477573b8ba6ef5c06a0e5daca088ca1b21f5a113ca49d0d6b1c53277e080",
+      "image": "1620x480"
+    },
+    {
+      "file": "qa/sheets/ACTIQO_D05_Its447_30s_16x9_hookA.jpg",
+      "bytes": 83635,
+      "sha256": "dda1d5a71cbea42d4ab1a2dac1bfbe992f93c799e422f0fdcd96038583f12d16",
+      "image": "3840x270"
+    },
+    {
+      "file": "qa/sheets/ACTIQO_D05_Its447_30s_9x16_hookA.jpg",
+      "bytes": 81365,
+      "sha256": "4c07df033bc8f6a1a6d29b61068f3b93a27bb0f8cd3ec966df2c55ff9ae250d2",
+      "image": "2160x480"
+    },
+    {
+      "file": "qa/sheets/ACTIQO_D05_Its447_30s_9x16_hookB.jpg",
+      "bytes": 81896,
+      "sha256": "c5c409545cb19fb390399ff0f3981e1fbd629495958fab7218d3a100ffea374d",
+      "image": "2160x480"
+    },
+    {
+      "file": "qa/sheets/ACTIQO_D05_Its447_30s_9x16_hookC.jpg",
+      "bytes": 82094,
+      "sha256": "010134273a45ff022892a259921525dddb8048763929d94bd131ed138ba3f6a8",
+      "image": "2160x480"
+    },
+    {
+      "file": "qa/sheets/ACTIQO_D05_Its447_46s_16x9_hookA.jpg",
+      "bytes": 99439,
+      "sha256": "cad24af4258f1a5e2147ee72745ede46ffaa6c1c1dc15b14fbfb2acced53e8ca",
+      "image": "5280x270"
+    },
+    {
+      "file": "qa/sheets/ACTIQO_D05_Its447_46s_16x9_hookA_clean.jpg",
+      "bytes": 92979,
+      "sha256": "976cbd113d741f34b190a4763efddc8176b70f54d15351317db3ec2058295a2d",
+      "image": "5280x270"
+    },
+    {
+      "file": "qa/sheets/ACTIQO_D05_Its447_46s_16x9_hookA_clean_musicfree.jpg",
+      "bytes": 92979,
+      "sha256": "976cbd113d741f34b190a4763efddc8176b70f54d15351317db3ec2058295a2d",
+      "image": "5280x270"
+    },
+    {
+      "file": "qa/sheets/ACTIQO_D05_Its447_46s_16x9_hookA_musicfree.jpg",
+      "bytes": 99439,
+      "sha256": "cad24af4258f1a5e2147ee72745ede46ffaa6c1c1dc15b14fbfb2acced53e8ca",
+      "image": "5280x270"
+    },
+    {
+      "file": "qa/sheets/ACTIQO_D05_Its447_46s_9x16_hookA.jpg",
+      "bytes": 96413,
+      "sha256": "73d868b7c624b51937aacda2cbf387301804b5e07cef849056246ef01f68e0b0",
+      "image": "2970x480"
+    },
+    {
+      "file": "qa/sheets/ACTIQO_D05_Its447_46s_9x16_hookA_clean.jpg",
+      "bytes": 90860,
+      "sha256": "de8b37a4f194305adcf6da5b50505f7c01da7d865a61be6f21469ec4cec1c451",
+      "image": "2970x480"
+    },
+    {
+      "file": "qa/sheets/ACTIQO_D05_Its447_46s_9x16_hookA_clean_musicfree.jpg",
+      "bytes": 90860,
+      "sha256": "de8b37a4f194305adcf6da5b50505f7c01da7d865a61be6f21469ec4cec1c451",
+      "image": "2970x480"
+    },
+    {
+      "file": "qa/sheets/ACTIQO_D05_Its447_46s_9x16_hookA_musicfree.jpg",
+      "bytes": 96413,
+      "sha256": "73d868b7c624b51937aacda2cbf387301804b5e07cef849056246ef01f68e0b0",
+      "image": "2970x480"
+    },
+    {
+      "file": "qa/sheets/ACTIQO_D05_Its447_6s_9x16_hookA.jpg",
+      "bytes": 60066,
+      "sha256": "d9d4e549387760e26534e8f70576156c7fc8df6f1cc477fc8adb3a745ef4c636",
+      "image": "1620x480"
+    },
+    {
+      "file": "subtitles/ACTIQO_D05_Its447_15s.en.srt",
+      "bytes": 322,
+      "sha256": "fb6ed419b0cb4221edb69a0aa62a189ce03a1dba809d806c86646783ebaa9147"
+    },
+    {
+      "file": "subtitles/ACTIQO_D05_Its447_30s.en.srt",
+      "bytes": 584,
+      "sha256": "2a7261997e51fc899048f71bedd16558df5b3afce0c30ef62889c6eddb38f177"
+    },
+    {
+      "file": "subtitles/ACTIQO_D05_Its447_46s.en.srt",
+      "bytes": 879,
+      "sha256": "a0c22c06e9fd6d562540c0f5228d5597c9c43ccf116a28550f564e18234637e2"
+    },
+    {
+      "file": "subtitles/ACTIQO_D05_Its447_6s.en.srt",
+      "bytes": 68,
+      "sha256": "33808e6f45736ab9a8ca023978b928e53eec208af5cc5d853ad1cda92be8b503"
+    },
+    {
+      "file": "thumbnail/ACTIQO_D05_YouTube_thumbnail_1280x720.jpg",
+      "bytes": 258073,
+      "sha256": "f7fbc2192de087e6f5eb1e2abaedcde7786feecf5ccdb86692b731b2ef32eb68",
+      "image": "1280x720"
+    },
+    {
+      "file": "thumbnail/ACTIQO_D05_YouTube_thumbnail_1280x720.png",
+      "bytes": 970218,
+      "sha256": "c4b5d73dabc4125a205577f23888ec802e29f1d4ab81e339de207814692100a9",
+      "image": "1280x720"
+    },
+    {
+      "file": "thumbnail/ACTIQO_D05_YouTube_thumbnail_2560x1440_master.png",
+      "bytes": 2957069,
+      "sha256": "6892944adb6cafecb3d5b42d83274b68e9a291cd3492c63922a5a5bb23aff1cb",
+      "image": "2560x1440"
+    },
+    {
+      "file": "video/ACTIQO_D05_Its447_15s_9x16_hookA.mp4",
+      "bytes": 15402534,
+      "sha256": "6d5b04e2f1d54c521f2a85c2c258d71c53780e27787d37a6ee753516e09dfa75",
+      "duration_s": 15,
+      "video": "h264 1080x1920 @30/1",
+      "audio": "aac 48000 Hz 2ch",
+      "lufs": -14.3,
+      "true_peak_dbtp": -1.9
+    },
+    {
+      "file": "video/ACTIQO_D05_Its447_15s_9x16_hookB.mp4",
+      "bytes": 14592024,
+      "sha256": "36df411b3966238f343397737a0e9674e75898ccc8b7bc11f5fc81169b68edaf",
+      "duration_s": 15,
+      "video": "h264 1080x1920 @30/1",
+      "audio": "aac 48000 Hz 2ch",
+      "lufs": -14.3,
+      "true_peak_dbtp": -1.9
+    },
+    {
+      "file": "video/ACTIQO_D05_Its447_15s_9x16_hookC.mp4",
+      "bytes": 14586964,
+      "sha256": "650ab1c148e4ea55f5a62c77b0254f45e210bf3a65bd879f14602c01c13cdf93",
+      "duration_s": 15,
+      "video": "h264 1080x1920 @30/1",
+      "audio": "aac 48000 Hz 2ch",
+      "lufs": -14.3,
+      "true_peak_dbtp": -1.9
+    },
+    {
+      "file": "video/ACTIQO_D05_Its447_30s_16x9_hookA.mp4",
+      "bytes": 21801410,
+      "sha256": "79c0b1169b3c2bb235bdbe31bd54fd237fd00f6d99926f3934219c15e2a74156",
+      "duration_s": 30,
+      "video": "h264 1920x1080 @30/1",
+      "audio": "aac 48000 Hz 2ch",
+      "lufs": -14.2,
+      "true_peak_dbtp": -1.9
+    },
+    {
+      "file": "video/ACTIQO_D05_Its447_30s_9x16_hookA.mp4",
+      "bytes": 28460610,
+      "sha256": "b2c702f50275fa49e846d695df207d40fccf8bc9046f764747ff7de39576d55e",
+      "duration_s": 30,
+      "video": "h264 1080x1920 @30/1",
+      "audio": "aac 48000 Hz 2ch",
+      "lufs": -14.2,
+      "true_peak_dbtp": -1.9
+    },
+    {
+      "file": "video/ACTIQO_D05_Its447_30s_9x16_hookB.mp4",
+      "bytes": 27652196,
+      "sha256": "fcd1800901ab1f7d3827fb859b74319bdc0e530ead437322136be206d2e20c3a",
+      "duration_s": 30,
+      "video": "h264 1080x1920 @30/1",
+      "audio": "aac 48000 Hz 2ch",
+      "lufs": -14.2,
+      "true_peak_dbtp": -1.9
+    },
+    {
+      "file": "video/ACTIQO_D05_Its447_30s_9x16_hookC.mp4",
+      "bytes": 27629693,
+      "sha256": "39a25d7f49f60df4a866677669542b9e2a9b8821c44513ee110cc6637d03b963",
+      "duration_s": 30,
+      "video": "h264 1080x1920 @30/1",
+      "audio": "aac 48000 Hz 2ch",
+      "lufs": -14.2,
+      "true_peak_dbtp": -1.9
+    },
+    {
+      "file": "video/ACTIQO_D05_Its447_46s_16x9_hookA.mp4",
+      "bytes": 34013743,
+      "sha256": "7d08d43952cd43c59044ab431b2793f9b6313a1b070b991da654abb84bd08859",
+      "duration_s": 45.66,
+      "video": "h264 1920x1080 @30/1",
+      "audio": "aac 48000 Hz 2ch",
+      "lufs": -14.1,
+      "true_peak_dbtp": -1.9
+    },
+    {
+      "file": "video/ACTIQO_D05_Its447_46s_16x9_hookA_clean.mp4",
+      "bytes": 33865158,
+      "sha256": "142a38d0edf73eacbd60b9a23102003024a3c51c118cd538dd83a278e5060880",
+      "duration_s": 45.66,
+      "video": "h264 1920x1080 @30/1",
+      "audio": "aac 48000 Hz 2ch",
+      "lufs": -14.1,
+      "true_peak_dbtp": -1.9
+    },
+    {
+      "file": "video/ACTIQO_D05_Its447_46s_16x9_hookA_clean_musicfree.mp4",
+      "bytes": 33551163,
+      "sha256": "0d5a6a39227f8f05a91cd44021d7379adbaa1a70a58ab636109539349335db71",
+      "duration_s": 45.66,
+      "video": "h264 1920x1080 @30/1",
+      "audio": "aac 48000 Hz 2ch",
+      "lufs": -14.1,
+      "true_peak_dbtp": -1.9
+    },
+    {
+      "file": "video/ACTIQO_D05_Its447_46s_16x9_hookA_musicfree.mp4",
+      "bytes": 33699748,
+      "sha256": "da2ac2a6718962156617ca422b497e4082dbb0326fc34648fd0f07e41140f7f6",
+      "duration_s": 45.66,
+      "video": "h264 1920x1080 @30/1",
+      "audio": "aac 48000 Hz 2ch",
+      "lufs": -14.1,
+      "true_peak_dbtp": -1.9
+    },
+    {
+      "file": "video/ACTIQO_D05_Its447_46s_9x16_hookA.mp4",
+      "bytes": 40381396,
+      "sha256": "a8f4bb580673e52b6f0ba55a932015a02d220bb70f9310106ae695e931392a49",
+      "duration_s": 45.66,
+      "video": "h264 1080x1920 @30/1",
+      "audio": "aac 48000 Hz 2ch",
+      "lufs": -14.1,
+      "true_peak_dbtp": -1.9
+    },
+    {
+      "file": "video/ACTIQO_D05_Its447_46s_9x16_hookA_clean.mp4",
+      "bytes": 41120867,
+      "sha256": "7f1f07aa27019d901cbf1ba1436f860ad8166f3c06c4d4da486bcfbd179e842b",
+      "duration_s": 45.66,
+      "video": "h264 1080x1920 @30/1",
+      "audio": "aac 48000 Hz 2ch",
+      "lufs": -14.1,
+      "true_peak_dbtp": -1.9
+    },
+    {
+      "file": "video/ACTIQO_D05_Its447_46s_9x16_hookA_clean_musicfree.mp4",
+      "bytes": 40806872,
+      "sha256": "bd2de3f1952b08f7fb0db94f435fb27798b297f98dde1b52bdec97b394ba3737",
+      "duration_s": 45.66,
+      "video": "h264 1080x1920 @30/1",
+      "audio": "aac 48000 Hz 2ch",
+      "lufs": -14.1,
+      "true_peak_dbtp": -1.9
+    },
+    {
+      "file": "video/ACTIQO_D05_Its447_46s_9x16_hookA_musicfree.mp4",
+      "bytes": 40067401,
+      "sha256": "c0e4dedd2f978805bb3706d24c6a4c7d2d7253b3125027e68d38dc845ee0a20c",
+      "duration_s": 45.66,
+      "video": "h264 1080x1920 @30/1",
+      "audio": "aac 48000 Hz 2ch",
+      "lufs": -14.1,
+      "true_peak_dbtp": -1.9
+    },
+    {
+      "file": "video/ACTIQO_D05_Its447_6s_9x16_hookA.mp4",
+      "bytes": 9456412,
+      "sha256": "eb8e180111c5c05dc91ddc44505469aa6f9464057f63d276365b6cdce11ca1ff",
+      "duration_s": 6,
+      "video": "h264 1080x1920 @30/1",
+      "audio": "aac 48000 Hz 2ch",
+      "lufs": -14.3,
+      "true_peak_dbtp": -2
+    },
+    {
+      "file": "youtube/YOUTUBE_METADATA.md",
+      "bytes": 1862,
+      "sha256": "5047d457e1f977e2146e1875e49a91571f565efdb7cdf9ebd5414e017e69c996"
+    }
+  ]
+}
