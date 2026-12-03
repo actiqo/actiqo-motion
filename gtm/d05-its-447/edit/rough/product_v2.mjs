@@ -38,15 +38,15 @@ export function productV2({ V, T, SHOTS, Wd, Ht }) {
 .crop .ui{position:absolute;width:1080px;height:1920px;transform-origin:0 0}`);
 
   const pick = (id) => SHOTS.find((s) => s.id === id);
-  const plateIds = ['home', 'gpBefore'].filter(pick);
+  const plateIds = (V ? ['home'] : ['home', 'gpBefore']).filter(pick);
   const P0 = plateIds.length ? pick(plateIds[0]).t0 : null, P1 = plateIds.length ? pick(plateIds.at(-1)).t1 : null;
   // ---- HAND PLATE (reveal → when to leave): dissolve in from the kitchen, push from context into the screen
   if (P0 != null) {
     els.push(`<div id="plate" class="plate" style="opacity:0"><div class="pw" id="pw"><img class="pimg" src="assets/${P.img}">
   <div class="scr">${plateIds.map((id, ii) => { const s = pick(id); const t0 = ii === 0 ? f(s.t0 - 0.55) : s.t0; return `<video id="pu_${id}" class="clip ui" src="assets/${s.src}" data-start="${t0}" data-duration="${f(s.t1 - t0)}" data-media-start="${ii === 0 ? Math.max(0, s.ms - 0.55) : s.ms}" data-track-index="3" muted playsinline></video>`; }).join('')}<div class="glass"></div></div></div><div class="pscrim"></div></div>`);
-    const s1 = V ? 1.75 : 1.45, s2 = V ? 2.55 : 2.1; const dy = V ? f(Ht * 0.56 - cy) : 0;
+    const s1 = V ? 1.3 : 1.45, s2 = V ? 1.3 : 2.1; const dy = V ? f(Ht * 0.425 - cy) : 0; // vertical: phone held above the caption band
     anim.push(`tl.fromTo('#plate', { opacity: 0 }, { opacity: 1, duration: 0.55, ease: 'cubic-bezier(0.4,0,0.2,1)' }, ${f(P0 - 0.55)});`, `tl.set('#plate', { opacity: 0 }, ${P1});`,
-      `tl.fromTo('#pw', { scale: 1.0, y: 0 }, { scale: ${s1}, y: ${f(dy * 0.6)}, duration: ${f((pick('home')?.t1 ?? P1) - P0 + 0.55)}, ease: 'sine.inOut' }, ${f(P0 - 0.55)});`);
+      `tl.fromTo('#pw', { scale: ${V ? 1.12 : 1.0}, y: ${V ? dy : 0} }, { scale: ${s1}, y: ${f(V ? dy : dy * 0.6)}, duration: ${f((pick('home')?.t1 ?? P1) - P0 + 0.55)}, ease: 'sine.inOut' }, ${f(P0 - 0.55)});`);
     if (pick('gpBefore') && pick('home')) anim.push(`tl.to('#pw', { scale: ${s2}, y: ${dy}, duration: ${f(pick('gpBefore').t1 - pick('gpBefore').t0)}, ease: 'sine.inOut' }, ${pick('gpBefore').t0});`);
   }
   // ---- warm blurred kitchen background for device + crop beats (slow drift)
@@ -58,22 +58,24 @@ export function productV2({ V, T, SHOTS, Wd, Ht }) {
   }
   // ---- compositions per beat (variety): A = device right, turned in · B = device left, mirrored · C = device straight, larger · crops
   const LAY = V ? {
-    A: { left: 214, top: 640, width: 680, ry: -7, rx: 2 }, B: { left: 186, top: 640, width: 680, ry: 7, rx: 2 }, C: { left: 190, top: 630, width: 700, ry: 0, rx: 0 },
-    costs: { left: 121, top: 640, w: 838, crop: [30, 460, 1020, 1260] }, insights: { left: 96, top: 680, w: 888, crop: [30, 420, 1020, 730] },
+    A: { left: 214, top: 500, width: 680, ry: -7, rx: 2 }, B: { left: 186, top: 500, width: 680, ry: 7, rx: 2 }, C: { left: 190, top: 490, width: 700, ry: 0, rx: 0 },
+    costs: { left: 121, top: 520, w: 838, crop: [30, 460, 1020, 1260] }, insights: { left: 96, top: 540, w: 888, crop: [30, 420, 1020, 730] },
   } : {
     A: { left: 1180, top: 46, width: 560, ry: -9, rx: 3 }, B: { left: 420, top: 46, width: 560, ry: 8, rx: 3 }, C: { left: 1150, top: 30, width: 600, ry: 0, rx: 0 },
-    costs: { left: 1000, top: 70, w: 780, crop: [30, 460, 1020, 1260] }, insights: { left: 930, top: 230, w: 880, crop: [30, 420, 1020, 730] },
+    costs: { left: 1000, top: 70, w: 780, crop: [30, 460, 1020, 920] }, insights: { left: 930, top: 170, w: 880, crop: [30, 420, 1020, 730] },
   };
-  const layoutOf = (id) => id === 'picker' ? 'A' : (id === 'assigned' || id === 'prep') ? 'B' : (id === 'checkin' || id === 'ciSaved') ? 'C' : id === 'costs' ? 'costs' : id === 'insights' ? 'insights' : 'A';
+  const VCROP = { gpBefore: [30, 400, 1020, 720], picker: [30, 540, 1020, 700], assigned: [30, 400, 1020, 820], prep: [30, 470, 1020, 600], checkin: [30, 400, 1020, 720], ciSaved: [30, 540, 1020, 650], costs: [30, 460, 1020, 900], insights: [30, 420, 1020, 730] };
+  const layoutOf = (id) => V ? 'v_' + id : id === 'picker' ? 'A' : (id === 'assigned' || id === 'prep') ? 'B' : (id === 'checkin' || id === 'ciSaved') ? 'C' : id === 'costs' ? 'costs' : id === 'insights' ? 'insights' : 'A';
+  if (V) Object.entries(VCROP).forEach(([id, c], i) => { LAY['v_' + id] = { left: id === 'costs' ? 200 : 160, top: 490, w: id === 'costs' ? 680 : 760, crop: c, rz: i % 2 ? 1.2 : -1.2 }; });
   const groups = []; for (const s of devShots) { const L = layoutOf(s.id); const g = groups.at(-1); if (g && g.L === L && Math.abs(g.t1 - s.t0) < 0.01) { g.shots.push(s); g.t1 = s.t1; } else groups.push({ L, t0: s.t0, t1: s.t1, shots: [s] }); }
   groups.forEach((g, gi) => {
     const id = `g${gi}`; const L = LAY[g.L];
     const media = (s, cls = 'ui', style = '') => s.kind === 'uistill' ? `<img id="${id}_${s.id}" class="clip ${cls}" style="${style}" src="assets/${s.src}" data-start="${s.t0}" data-duration="${f(s.t1 - s.t0)}" data-track-index="5">`
       : `<video id="${id}_${s.id}" class="clip ${cls}" style="${style}" src="assets/${s.src}" data-start="${s.t0}" data-duration="${f(s.t1 - s.t0)}" data-media-start="${s.ms}" data-track-index="5" muted playsinline></video>`;
-    if (g.L === 'costs' || g.L === 'insights') {
+    if (g.L === 'costs' || g.L === 'insights' || g.L.startsWith('v_')) {
       const [cx0, cy0, cw, ch] = L.crop, sc = L.w / cw;
-      els.push(`<div id="${id}" class="crop" style="opacity:0;left:${L.left}px;top:${L.top}px;width:${L.w}px;height:${f(ch * sc)}px">${g.shots.map((s) => media(s, 'ui', `transform:translate(${f(-cx0 * sc)}px,${f(-cy0 * sc)}px) scale(${f(sc)})`)).join('')}</div>`);
-      anim.push(`tl.fromTo('#${id}', { opacity: 0, y: 26, scale: 0.985 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: 'cubic-bezier(0.2,0.8,0.2,1)' }, ${g.t0});`, `tl.set('#${id}', { opacity: 0 }, ${g.t1});`);
+      els.push(`<div id="${id}" class="crop" style="opacity:0;left:${L.left}px;top:${L.top}px;width:${L.w}px;height:${f(ch * sc)}px;transform:rotate(${L.rz ?? 0}deg)">${g.shots.map((s) => media(s, 'ui', `transform:translate(${f(-cx0 * sc)}px,${f(-cy0 * sc)}px) scale(${f(sc)})`)).join('')}</div>`);
+      anim.push(`tl.fromTo('#${id}', { opacity: 0, y: 26, scale: 0.985, rotation: ${L.rz ?? 0} }, { opacity: 1, y: 0, scale: 1, rotation: ${L.rz ?? 0}, duration: 0.5, ease: 'cubic-bezier(0.2,0.8,0.2,1)' }, ${g.t0});`, `tl.set('#${id}', { opacity: 0 }, ${g.t1});`);
     } else {
       els.push(`<div id="${id}" style="opacity:0;position:absolute;inset:0;perspective:${V ? 2600 : 2200}px"><div class="dev" id="${id}d" style="left:${L.left}px;top:${L.top}px;width:${L.width}px;transform:rotateY(${L.ry}deg) rotateX(${L.rx}deg)"><div class="cam"></div><div class="side" style="top:16%;height:7%"></div><div class="side" style="top:26%;height:11%"></div><div class="ds">${g.shots.map((s) => media(s)).join('')}<div class="glass"></div></div></div></div>`);
       anim.push(`tl.set('#${id}', { opacity: 1 }, ${g.t0});`, `tl.set('#${id}', { opacity: 0 }, ${g.t1});`, `tl.fromTo('#${id}d', { opacity: 0, y: 46 }, { opacity: 1, y: 0, duration: 0.55, ease: 'cubic-bezier(0.2,0.8,0.2,1)' }, ${g.t0});`, `tl.to('#${id}d', { y: -10, duration: ${f(g.t1 - g.t0)}, ease: 'none' }, ${f(g.t0 + 0.55)});`);

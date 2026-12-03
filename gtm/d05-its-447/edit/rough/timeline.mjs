@@ -10,7 +10,7 @@ const r3 = (x) => +x.toFixed(3);
 // ---- voice files + word timing helpers ----
 const VOF = {
   L1: 'audio/vo/d05_alex_L1_matilda.wav', L2: 'audio/vo/d05_alex_L2_matilda.wav', J: 'audio/vo/jordan_audition/d05_jordan_Liam.wav',
-  N1: 'audio/vo/d05_narr_N1_sarah.wav', N2: 'audio/vo/d05_narr_N2_sarah.wav', N3: 'audio/vo/d05_narr_N3_sarah.wav', N4: 'audio/vo/d05_narr_N4_sarah.wav', N5: 'audio/vo/d05_narr_N5_cta_sarah.wav',
+  N1: process.env.N1_ORIG === '1' ? 'audio/vo/d05_narr_N1_sarah.wav' : 'audio/vo/d05_narr_N1_sarah_ACTIQOfix.wav', /* ACTIQO fix: CTA pronunciation spliced in; N1_ORIG=1 = V1 audio */ N2: 'audio/vo/d05_narr_N2_sarah.wav', N3: 'audio/vo/d05_narr_N3_sarah.wav', N4: 'audio/vo/d05_narr_N4_sarah.wav', N5: 'audio/vo/d05_narr_N5_cta_sarah.wav',
 };
 const chars = (k) => { const ts = JSON.parse(readFileSync(join(D, VOF[k].replace(/\.wav$/, '.json')), 'utf8')).timestamps; return ts.flatMap((t) => t.characters.map((c, i) => ({ c, s: t.character_start_times_seconds[i], e: t.character_end_times_seconds[i] }))); };
 const W = Object.fromEntries(Object.keys(VOF).map((k) => [k, chars(k)]));
@@ -142,7 +142,24 @@ SFX.push({ id: 'saved_cue', at: r3(T.end + 0.05) });
     SFX.push({ id: 'saved_cue', at: r3(T.end + 0.05) });
   }
 }
-for (const v of V) CAP.push({ t0: v.at, t1: v.end, txt: v.cap, speaker: v.id[0] === 'L' ? 'alex' : v.id === 'J' ? 'jordan' : 'narr' });
+// Captions. V2: professional subtitle chunks (≤ ~38 chars, split at punctuation) timed from the TTS character timestamps.
+const KEYOF = Object.fromEntries(Object.entries(VOF).map(([k, f]) => [f, k]));
+for (const v of V) {
+  const who = v.id[0] === 'L' ? 'alex' : v.id === 'J' ? 'jordan' : 'narr';
+  if (process.env.TREAT !== 'v2' || v.cap.length <= 38) { CAP.push({ t0: v.at, t1: v.end, txt: v.cap, speaker: who }); continue; }
+  const chs = W[KEYOF[v.file]].filter((c) => c.s >= v.src[0] - 0.001 && c.e <= v.src[1] + 0.001);
+  const LIM = process.env.ASPECT === '9x16' ? 34 : 60;
+  const prot = v.cap.replace(/(\w+), (\w+ and \w+)/g, '$1\u2063 $2'); // keep lists like "time, money and energy" together
+  const clauses = prot.match(/[^,.?!…]+[,.?!…]*\s*/g).map((x) => x.trim().replace(/\u2063/g, ',')).filter(Boolean);
+  const parts = []; for (const cl of clauses) { if (cl.length <= LIM) { parts.push(cl); continue; } const w = cl.split(' '); let best = 1, bd = 1e9; for (let i = 1; i < w.length; i++) { const d = Math.abs(w.slice(0, i).join(' ').length - cl.length / 2); if (d < bd) { bd = d; best = i; } } parts.push(w.slice(0, best).join(' '), w.slice(best).join(' ')); }
+  const chunks = []; for (const p of parts) { const last = chunks.at(-1); if (last && (last + ' ' + p).length <= LIM) chunks[chunks.length - 1] = last + ' ' + p; else chunks.push(p); }
+  if (chunks.length > 1 && chunks.at(-1).length < 12) { const tail = chunks.pop(); chunks[chunks.length - 1] += ' ' + tail; }
+  const total = chunks.reduce((a, c) => a + c.length, 0); let acc = 0; const sp = chs.filter((c) => c.c.trim()); const out = [];
+  chunks.forEach((c, i) => { const a0 = acc / total; acc += c.length;
+    const ix0 = Math.min(sp.length - 1, Math.floor(a0 * sp.length));
+    out.push({ t0: i === 0 ? v.at : r3(v.at + (sp[ix0].s - v.src[0])), txt: c }); });
+  out.forEach((o, i) => { o.t1 = i === out.length - 1 ? v.end : r3(out[i + 1].t0 - 0.02); CAP.push({ ...o, speaker: who }); });
+}
 
 export const DUR = T.dur; export const TIMES = T; export const VOICE = V; export const SHOTS = SH; export const CAPS = CAP; export const HEADS = HEAD; export const CUES = SFX;
 // Alternative 9:16 hooks ($0: text over the same S1 frame; dialogue unchanged). A = dialogue cold open (no extra text).
