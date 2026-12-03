@@ -11,7 +11,7 @@ const APPBG = '#F4F0EA';
 function solve(A, b) { const n = b.length; for (let i = 0; i < n; i++) { let m = i; for (let r = i + 1; r < n; r++) if (Math.abs(A[r][i]) > Math.abs(A[m][i])) m = r; [A[i], A[m]] = [A[m], A[i]]; [b[i], b[m]] = [b[m], b[i]]; for (let r = i + 1; r < n; r++) { const k = A[r][i] / A[i][i]; for (let c = i; c < n; c++) A[r][c] -= k * A[i][c]; b[r] -= k * b[i]; } } const x = Array(n); for (let i = n - 1; i >= 0; i--) { let s = b[i]; for (let c = i + 1; c < n; c++) s -= A[i][c] * x[c]; x[i] = s / A[i][i]; } return x; }
 function matrix3d(W, H, q) { const src = [[0, 0], [W, 0], [W, H], [0, H]]; const A = [], b = []; for (let i = 0; i < 4; i++) { const [x, y] = src[i], [u, v] = q[i]; A.push([x, y, 1, 0, 0, 0, -u * x, -u * y]); b.push(u); A.push([0, 0, 0, x, y, 1, -v * x, -v * y]); b.push(v); } const h = solve(A, b); return [h[0], h[3], 0, h[6], h[1], h[4], 0, h[7], 0, 0, 1, 0, h[2], h[5], 0, 1].map((x) => +x.toPrecision(10)).join(','); }
 
-export function productV4({ V, T, SHOTS, Wd, Ht }) {
+export function productV4({ V, T, SHOTS, Wd, Ht, safe = false }) {
   const els = [], anim = [], css = [];
   const P = V ? { img: 'phonehand_9x16.jpg', w: 1536, h: 2752, q: [[532, 1050], [800, 1040], [858, 1612], [588, 1632]] }
               : { img: 'phonehand_16x9.jpg', w: 2752, h: 1536, q: [[1110, 362], [1390, 358], [1440, 972], [1166, 990]] };
@@ -40,6 +40,8 @@ export function productV4({ V, T, SHOTS, Wd, Ht }) {
                    costs: [2.34, 4, 958, 0.2], checkin: [2.16, -6, 980, -0.2], ciSaved: [2.12, 0, 980, 0], insights: [2.34, 8, 958, 0.3] }
                : { start: [1.30, -150, 440, 0], home: [1.48, -175, 425, 0], gpBefore: [1.58, -190, 418, -0.3], picker: [1.62, -182, 420, 0.3], assigned: [1.60, -188, 418, 0.1], prep: [1.56, -194, 420, -0.2],
                    costs: [1.72, -186, 412, 0.2], checkin: [1.60, -192, 420, -0.2], ciSaved: [1.58, -190, 420, 0], insights: [1.72, -184, 412, 0.3] };
+  // platform-safe 9:16 cuts: captions sit under the headline during these beats, so the phone sits a little lower and smaller (still ≈1.4× V3)
+  if (safe) for (const k of Object.keys(FR)) { const [s0, x0, y0, r0] = FR[k]; FR[k] = [f(s0 * +(process.env.SAFE_K ?? 0.84)), x0, y0 + +(process.env.SAFE_DY ?? 62), r0]; }
   const tr = ([s, x, y, r]) => `scale: ${s}, x: ${x}, y: ${f(y - cy)}, rotation: ${r}`;
   const media = (s, i) => { const st = place(srcH(s)); const a = i === 0 ? f(s.t0 - pre) : s.t0; return s.kind === 'uistill'
     ? `<img id="pv_${s.id}" class="clip ui" style="${st}" src="assets/${s.src}" data-start="${a}" data-duration="${f(s.t1 - a)}" data-track-index="5">`
@@ -56,5 +58,5 @@ export function productV4({ V, T, SHOTS, Wd, Ht }) {
   const D = t1 - (t0 - pre); const ny = Math.max(1, Math.floor(D / 1.45)), nx = Math.max(1, Math.floor(D / 2.1));
   anim.push(`tl.fromTo('#plh', { y: -1.8, rotation: -0.12 }, { y: 1.8, rotation: 0.12, duration: 1.45, ease: 'sine.inOut', yoyo: true, repeat: ${ny - 1} }, ${f(t0 - pre)});`,
     `tl.fromTo('#plh', { x: -1.3 }, { x: 1.3, duration: 2.1, ease: 'sine.inOut', yoyo: true, repeat: ${nx - 1} }, ${f(t0 - pre)});`);
-  return { els, anim, css: css.join('\n'), sideAt: () => 'right', tones: [], plateStart: f(t0 - pre) };
+  return { els, anim, css: css.join('\n'), sideAt: () => 'right', tones: [], plateStart: f(t0 - pre), plateEnd: t1 };
 }

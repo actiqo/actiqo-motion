@@ -1,4 +1,40 @@
-# D05 · "It's 4:47" · ACTIQO flagship commercial — FINAL package (2026-12-03) · NOT published
+# D05 · "It's 4:47" · ACTIQO flagship commercial — FINAL package **V4** (2026-12-03) · NOT published
+
+**Current version: V4** (`final/V4/`), owner-approved 2026-12-03.
+- **Narration:** clean pickup read of "This is why we built ACTIQO." (t1).
+- **App:** every product beat plays on Alex's phone in the kitchen. The screens are real ACTIQO 4.0.1 recordings, recaptured at full phone height (1080×2340) so each one runs from header to tab bar. Costs and insights are shown in app context, using the app's own scroll.
+- **Captions:**
+  - Flagships: ≈ 80 % of frame height.
+  - Paid and organic vertical cuts: platform-safe. During the phone beats the captions sit under the headline, so they never cover the app.
+
+**Kept unchanged:**
+- V1 masters in `final/video/` (unchanged since 142b425).
+- Review cuts: `edit/rough/review/{v2,v2b,v3,v4}`. Approval record: `edit/rough/review/v4/REVIEW_NOTES.md`.
+
+**Final production spend: $5.91 of the $6.50 budget** (37 paid calls, itemised in `MANIFEST.json` → `spend`). V4 added $0.
+
+**Where things are:**
+- Which file goes where: **`V4_DISTRIBUTION.md`**.
+- Technical QA: `qa/QA_TECH_V4.md`.
+- Creative/product QA: `qa/QA_REVIEW.md`.
+- Checksums/specs/loudness: `MANIFEST.md`.
+
+**Note:** the children's colours in the V4 film (Nora purple, Ellie teal) are the reverse of the approved gallery set. Both are real app output. The gallery is unchanged.
+
+## V4 delivery folders (`final/V4/`)
+| Folder | Contents |
+|---|---|
+| `01_Flagship_Commercials` | 45.7 s · 16:9 + 9:16 · captioned / clean · full sound / music-free (8) |
+| `02_Paid_Advertising` | 30 s 16:9 hook A · 30 s 9:16 hooks A/B/C · 15 s 9:16 hooks A/B/C · 6 s 9:16 (8) |
+| `03_Organic_Social` | 9:16, platform-safe captions: 45.7 s `_social` (+ music-free), 30 s, 15 s, 6 s |
+| `04_YouTube` | 16:9 flagship (+ clean), thumbnail 1280×720 (+ 2560×1440 master), title/description/tags, SRT |
+| `05_Gallery_ProductHunt_BetaList_Uneed_AlternativeTo` | six 1270×760 images (PNG + JPG, ≤ 260 KB) + contact sheet |
+| `06_Subtitles` | SRT per cut (46 s, 30 s, 15 s, 6 s) |
+
+---
+*V1 package description (archive) follows.*
+
+# V1 · FINAL package (2026-12-03) · archive
 
 Owner approvals: script, Alex/Jordan, $6.50 cap, gallery, keyframes, voices, rough cut → motion + lip-sync (2026-12-03). **Publishing and paid campaigns require separate owner approval.**
 Spend, file checksums, specs and loudness for every file: **`MANIFEST.md` / `MANIFEST.json`**. Technical QA: **`qa/QA_TECH.md`**. Creative/product QA: **`qa/QA_REVIEW.md`**.

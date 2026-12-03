@@ -1,0 +1,2 @@
+# V1 masters — archive (kept for comparison and creative testing)
+The 16 files here are the original V1 masters (product shown in a floating window on the brand canvas), delivered in commit 142b425 and **unchanged since** (SHA-256 in `../MANIFEST.json` → entries under `video/`). The current version is **V4** (`../V4/`: the real app on the phone in hand for every product beat, a clean narration pickup, and repositioned captions). Hooks, story and end cards are the same, so V1 vs V4 is an A/B on product presentation.

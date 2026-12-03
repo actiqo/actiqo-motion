@@ -1,15 +1,15 @@
 {
   "production": "D05 · It's 4:47 · ACTIQO flagship commercial",
-  "generated": "2026-12-03T19:39:37.586Z",
-  "built_on_commit": "4288c9f",
+  "generated": "2026-12-03T23:24:17.673Z",
+  "built_on_commit": "2fb11aa",
   "product_source": "actiqo/actiqo@8b4a7a4f0 (ACTIQO 4.0.1), real UI captured from an isolated QA build with a synthetic family",
   "published": false,
   "spend": {
-    "total_usd": 5.4519,
+    "total_usd": 5.9143,
     "cap_usd": 6.5,
     "by_kind": {
-      "tts": 0.0677,
-      "keyframe": 1.05,
+      "tts": 0.0802,
+      "keyframe": 1.5,
       "draft": 3.8,
       "lipsync": 0.534
     },
@@ -245,19 +245,459 @@
         "usd": 0.267,
         "request_id": "01a23d4a-1bb1-7c53-990f-889d2fac0aaa",
         "output": "generations/lipsync/d05_s1v_lipsync_v01.mp4"
+      },
+      {
+        "kind": "keyframe",
+        "shot": "s5",
+        "endpoint": "fal-ai/nano-banana-pro/edit",
+        "usd": 0.15,
+        "request_id": "01a23d86-ce6b-78a3-8f7d-0db4b7420b80",
+        "output": "references/keyframes/d05_s5_phonehand_16x9_v01.png"
+      },
+      {
+        "kind": "keyframe",
+        "shot": "s5v",
+        "endpoint": "fal-ai/nano-banana-pro/edit",
+        "usd": 0.15,
+        "request_id": "01a23d87-5f82-7051-b3d8-ef0740a49cb4",
+        "output": "references/keyframes/d05_s5v_phonehand_9x16_v01.png"
+      },
+      {
+        "kind": "keyframe",
+        "shot": "s5",
+        "endpoint": "fal-ai/nano-banana-pro/edit",
+        "usd": 0.15,
+        "request_id": "01a23d88-3de8-71a2-8447-3be64cc87d1d",
+        "output": "references/keyframes/d05_s5_phonehand_16x9_v02.png"
+      },
+      {
+        "kind": "tts",
+        "shot": "narration",
+        "endpoint": "elevenlabs/tts/eleven-v4",
+        "usd": 0.00256,
+        "request_id": "01a23ded-d18d-76e3-bfe2-35fa5013cb31",
+        "output": "audio/vo/pickup/d05_N1_pickup_t1.wav"
+      },
+      {
+        "kind": "tts",
+        "shot": "narration",
+        "endpoint": "elevenlabs/tts/eleven-v4",
+        "usd": 0.00256,
+        "request_id": "01a23ded-dfde-73f3-bcda-5ecd5b97397c",
+        "output": "audio/vo/pickup/d05_N1_pickup_t2.wav"
+      },
+      {
+        "kind": "tts",
+        "shot": "narration",
+        "endpoint": "elevenlabs/tts/eleven-v4",
+        "usd": 0.00256,
+        "request_id": "01a23ded-ee4a-7280-bfe3-d5aa51851028",
+        "output": "audio/vo/pickup/d05_N1_pickup_t3.wav"
+      },
+      {
+        "kind": "tts",
+        "shot": "narration",
+        "endpoint": "elevenlabs/tts/eleven-v4",
+        "usd": 0.00248,
+        "request_id": "01a23ded-fd58-7ae2-929a-c99c65ce6ed2",
+        "output": "audio/vo/pickup/d05_N1_pickup_t4.wav"
+      },
+      {
+        "kind": "tts",
+        "shot": "narration",
+        "endpoint": "elevenlabs/tts/eleven-v4",
+        "usd": 0.00224,
+        "request_id": "01a23dee-0c3a-7821-b10c-f23a331856b8",
+        "output": "audio/vo/pickup/d05_N1_pickup_t5.wav"
       }
     ]
   },
   "deliverables": [
     {
       "file": "FINAL.md",
-      "bytes": 4293,
-      "sha256": "831bcea27302de80e35f7a45bd0b996717c6483b077dc5bba9f1112768b17e39"
+      "bytes": 6373,
+      "sha256": "e072c770dce6fb3e41f19afef20f34322718cd8978cd2a2f2a00be9066acfdd4"
+    },
+    {
+      "file": "V2_DISTRIBUTION.md",
+      "bytes": 2717,
+      "sha256": "6a1dced8d8c2bfc924c102ce31de3172bbdcea5caf674c34c563b46f145fcd6e"
+    },
+    {
+      "file": "V4/01_Flagship_Commercials/ACTIQO_D05_Its447_46s_16x9_hookA_clean_musicfree_v4.mp4",
+      "bytes": 56956273,
+      "sha256": "9023886a9c76f7f13e404301e889a3d396d3618bad18860fff02a53160d972d0",
+      "duration_s": 45.66,
+      "video": "h264 1920x1080 @30/1",
+      "audio": "aac 48000 Hz 2ch",
+      "lufs": -14.1,
+      "true_peak_dbtp": -1.9
+    },
+    {
+      "file": "V4/01_Flagship_Commercials/ACTIQO_D05_Its447_46s_16x9_hookA_clean_v4.mp4",
+      "bytes": 57272165,
+      "sha256": "36371e7d747bec4111668e1778590bfef63e6415da85b789cd1c9981baecf5fb",
+      "duration_s": 45.66,
+      "video": "h264 1920x1080 @30/1",
+      "audio": "aac 48000 Hz 2ch",
+      "lufs": -14.2,
+      "true_peak_dbtp": -1.9
+    },
+    {
+      "file": "V4/01_Flagship_Commercials/ACTIQO_D05_Its447_46s_16x9_hookA_musicfree_v4.mp4",
+      "bytes": 57561404,
+      "sha256": "504718b9bfe680ebb6b968550655ba1d6fe22857d1cb0f4e3f85492665d89fad",
+      "duration_s": 45.66,
+      "video": "h264 1920x1080 @30/1",
+      "audio": "aac 48000 Hz 2ch",
+      "lufs": -14.1,
+      "true_peak_dbtp": -1.9
+    },
+    {
+      "file": "V4/01_Flagship_Commercials/ACTIQO_D05_Its447_46s_16x9_hookA_v4.mp4",
+      "bytes": 57877296,
+      "sha256": "e99aebb9f994cd59c868628054e1a7a1a7ce97d69dc1354d8baa183fd76b52b3",
+      "duration_s": 45.66,
+      "video": "h264 1920x1080 @30/1",
+      "audio": "aac 48000 Hz 2ch",
+      "lufs": -14.2,
+      "true_peak_dbtp": -1.9
+    },
+    {
+      "file": "V4/01_Flagship_Commercials/ACTIQO_D05_Its447_46s_9x16_hookA_clean_musicfree_v4.mp4",
+      "bytes": 63746894,
+      "sha256": "57e6ea13f1522fec0d99ae3c8dbe8b6eeacd44ee54889551f3f90c45dbcd9930",
+      "duration_s": 45.66,
+      "video": "h264 1080x1920 @30/1",
+      "audio": "aac 48000 Hz 2ch",
+      "lufs": -14.1,
+      "true_peak_dbtp": -1.9
+    },
+    {
+      "file": "V4/01_Flagship_Commercials/ACTIQO_D05_Its447_46s_9x16_hookA_clean_v4.mp4",
+      "bytes": 64062786,
+      "sha256": "08c9b46d42cafd3b78d15133c6016fe8d5489159c2e146d1a601d425541694b7",
+      "duration_s": 45.66,
+      "video": "h264 1080x1920 @30/1",
+      "audio": "aac 48000 Hz 2ch",
+      "lufs": -14.2,
+      "true_peak_dbtp": -1.9
+    },
+    {
+      "file": "V4/01_Flagship_Commercials/ACTIQO_D05_Its447_46s_9x16_hookA_musicfree_v4.mp4",
+      "bytes": 64015915,
+      "sha256": "9a43ff3f0059d1dca3ca846a6532b6f1742560c9570e4d0b5f739f9619df5bb1",
+      "duration_s": 45.66,
+      "video": "h264 1080x1920 @30/1",
+      "audio": "aac 48000 Hz 2ch",
+      "lufs": -14.1,
+      "true_peak_dbtp": -1.9
+    },
+    {
+      "file": "V4/01_Flagship_Commercials/ACTIQO_D05_Its447_46s_9x16_hookA_v4.mp4",
+      "bytes": 64331807,
+      "sha256": "fcb9d240bf0b06b09197cf95e3de3dda48b6114a3544076e3cdbf56b6bed1de8",
+      "duration_s": 45.66,
+      "video": "h264 1080x1920 @30/1",
+      "audio": "aac 48000 Hz 2ch",
+      "lufs": -14.2,
+      "true_peak_dbtp": -1.9
+    },
+    {
+      "file": "V4/02_Paid_Advertising/ACTIQO_D05_Its447_15s_9x16_hookA_v4.mp4",
+      "bytes": 21822225,
+      "sha256": "0aa7dcab46c65f76ad79a4ab19d000b9dbe4f5f7c25b949ad36fb89c1c4506ce",
+      "duration_s": 15,
+      "video": "h264 1080x1920 @30/1",
+      "audio": "aac 48000 Hz 2ch",
+      "lufs": -14.3,
+      "true_peak_dbtp": -1.9
+    },
+    {
+      "file": "V4/02_Paid_Advertising/ACTIQO_D05_Its447_15s_9x16_hookB_v4.mp4",
+      "bytes": 20995426,
+      "sha256": "d2db97b65c965bba28a9bafb13c2b1ab42ddeed57eb46afc2a3b587b01b60136",
+      "duration_s": 15,
+      "video": "h264 1080x1920 @30/1",
+      "audio": "aac 48000 Hz 2ch",
+      "lufs": -14.3,
+      "true_peak_dbtp": -1.9
+    },
+    {
+      "file": "V4/02_Paid_Advertising/ACTIQO_D05_Its447_15s_9x16_hookC_v4.mp4",
+      "bytes": 20995753,
+      "sha256": "21fb62aa7ca7f9763904bb16c26e1e121d162c36c140bd006f0595ffdef49ce0",
+      "duration_s": 15,
+      "video": "h264 1080x1920 @30/1",
+      "audio": "aac 48000 Hz 2ch",
+      "lufs": -14.3,
+      "true_peak_dbtp": -1.9
+    },
+    {
+      "file": "V4/02_Paid_Advertising/ACTIQO_D05_Its447_30s_16x9_hookA_v4.mp4",
+      "bytes": 37888717,
+      "sha256": "bd077f5fa2cffe96b78bb2ac429daa8290b5f76c64b12b28110f43c50223b671",
+      "duration_s": 30,
+      "video": "h264 1920x1080 @30/1",
+      "audio": "aac 48000 Hz 2ch",
+      "lufs": -14.2,
+      "true_peak_dbtp": -1.9
+    },
+    {
+      "file": "V4/02_Paid_Advertising/ACTIQO_D05_Its447_30s_9x16_hookA_v4.mp4",
+      "bytes": 43751568,
+      "sha256": "bd7c9527436255023f6015656411956126971c34c8ccdf24ad2b5afbd2af76b7",
+      "duration_s": 30,
+      "video": "h264 1080x1920 @30/1",
+      "audio": "aac 48000 Hz 2ch",
+      "lufs": -14.2,
+      "true_peak_dbtp": -1.9
+    },
+    {
+      "file": "V4/02_Paid_Advertising/ACTIQO_D05_Its447_30s_9x16_hookB_v4.mp4",
+      "bytes": 42930132,
+      "sha256": "c903c911dcfa48bbee464ee70eafa672b2a3d611e00469ed1ccee4fe0a9f8e0f",
+      "duration_s": 30,
+      "video": "h264 1080x1920 @30/1",
+      "audio": "aac 48000 Hz 2ch",
+      "lufs": -14.2,
+      "true_peak_dbtp": -1.9
+    },
+    {
+      "file": "V4/02_Paid_Advertising/ACTIQO_D05_Its447_30s_9x16_hookC_v4.mp4",
+      "bytes": 42924440,
+      "sha256": "6526a81a4aef35057ba68dc0ea73c923022f09407bcd06c879fd3ef424075d72",
+      "duration_s": 30,
+      "video": "h264 1080x1920 @30/1",
+      "audio": "aac 48000 Hz 2ch",
+      "lufs": -14.2,
+      "true_peak_dbtp": -1.9
+    },
+    {
+      "file": "V4/02_Paid_Advertising/ACTIQO_D05_Its447_6s_9x16_hookA_v4.mp4",
+      "bytes": 10786523,
+      "sha256": "d92169e2f294cc69213a02e036aec3eef73ba4e260dce663f6356e41b25be3a0",
+      "duration_s": 6,
+      "video": "h264 1080x1920 @30/1",
+      "audio": "aac 48000 Hz 2ch",
+      "lufs": -14.3,
+      "true_peak_dbtp": -2
+    },
+    {
+      "file": "V4/03_Organic_Social/ACTIQO_D05_Its447_15s_9x16_hookA_v4.mp4",
+      "bytes": 21822225,
+      "sha256": "0aa7dcab46c65f76ad79a4ab19d000b9dbe4f5f7c25b949ad36fb89c1c4506ce",
+      "duration_s": 15,
+      "video": "h264 1080x1920 @30/1",
+      "audio": "aac 48000 Hz 2ch",
+      "lufs": -14.3,
+      "true_peak_dbtp": -1.9
+    },
+    {
+      "file": "V4/03_Organic_Social/ACTIQO_D05_Its447_30s_9x16_hookA_v4.mp4",
+      "bytes": 43751568,
+      "sha256": "bd7c9527436255023f6015656411956126971c34c8ccdf24ad2b5afbd2af76b7",
+      "duration_s": 30,
+      "video": "h264 1080x1920 @30/1",
+      "audio": "aac 48000 Hz 2ch",
+      "lufs": -14.2,
+      "true_peak_dbtp": -1.9
+    },
+    {
+      "file": "V4/03_Organic_Social/ACTIQO_D05_Its447_46s_9x16_hookA_social_musicfree_v4.mp4",
+      "bytes": 62502438,
+      "sha256": "85bf6254197596c1d2fd5b5765149153443458faf8b252da4c6e5acd4ab4558d",
+      "duration_s": 45.66,
+      "video": "h264 1080x1920 @30/1",
+      "audio": "aac 48000 Hz 2ch",
+      "lufs": -14.1,
+      "true_peak_dbtp": -1.9
+    },
+    {
+      "file": "V4/03_Organic_Social/ACTIQO_D05_Its447_46s_9x16_hookA_social_v4.mp4",
+      "bytes": 62818330,
+      "sha256": "50db4b6edb2df8f6d51fef3cf5a7b9ec5dd84dc8819a89c9350c13252639b66c",
+      "duration_s": 45.66,
+      "video": "h264 1080x1920 @30/1",
+      "audio": "aac 48000 Hz 2ch",
+      "lufs": -14.2,
+      "true_peak_dbtp": -1.9
+    },
+    {
+      "file": "V4/03_Organic_Social/ACTIQO_D05_Its447_6s_9x16_hookA_v4.mp4",
+      "bytes": 10786523,
+      "sha256": "d92169e2f294cc69213a02e036aec3eef73ba4e260dce663f6356e41b25be3a0",
+      "duration_s": 6,
+      "video": "h264 1080x1920 @30/1",
+      "audio": "aac 48000 Hz 2ch",
+      "lufs": -14.3,
+      "true_peak_dbtp": -2
+    },
+    {
+      "file": "V4/04_YouTube/ACTIQO_D05_Its447_46s.en.srt",
+      "bytes": 879,
+      "sha256": "a0c22c06e9fd6d562540c0f5228d5597c9c43ccf116a28550f564e18234637e2"
+    },
+    {
+      "file": "V4/04_YouTube/ACTIQO_D05_Its447_46s_16x9_hookA_clean_v4.mp4",
+      "bytes": 57272165,
+      "sha256": "36371e7d747bec4111668e1778590bfef63e6415da85b789cd1c9981baecf5fb",
+      "duration_s": 45.66,
+      "video": "h264 1920x1080 @30/1",
+      "audio": "aac 48000 Hz 2ch",
+      "lufs": -14.2,
+      "true_peak_dbtp": -1.9
+    },
+    {
+      "file": "V4/04_YouTube/ACTIQO_D05_Its447_46s_16x9_hookA_v4.mp4",
+      "bytes": 57877296,
+      "sha256": "e99aebb9f994cd59c868628054e1a7a1a7ce97d69dc1354d8baa183fd76b52b3",
+      "duration_s": 45.66,
+      "video": "h264 1920x1080 @30/1",
+      "audio": "aac 48000 Hz 2ch",
+      "lufs": -14.2,
+      "true_peak_dbtp": -1.9
+    },
+    {
+      "file": "V4/04_YouTube/ACTIQO_D05_YouTube_thumbnail_1280x720.jpg",
+      "bytes": 258073,
+      "sha256": "f7fbc2192de087e6f5eb1e2abaedcde7786feecf5ccdb86692b731b2ef32eb68",
+      "image": "1280x720"
+    },
+    {
+      "file": "V4/04_YouTube/ACTIQO_D05_YouTube_thumbnail_1280x720.png",
+      "bytes": 970218,
+      "sha256": "c4b5d73dabc4125a205577f23888ec802e29f1d4ab81e339de207814692100a9",
+      "image": "1280x720"
+    },
+    {
+      "file": "V4/04_YouTube/ACTIQO_D05_YouTube_thumbnail_2560x1440_master.png",
+      "bytes": 2957069,
+      "sha256": "6892944adb6cafecb3d5b42d83274b68e9a291cd3492c63922a5a5bb23aff1cb",
+      "image": "2560x1440"
+    },
+    {
+      "file": "V4/04_YouTube/YOUTUBE_METADATA.md",
+      "bytes": 2371,
+      "sha256": "00d963262ba24435ec1e68ff22ccccac04e40582a91e2e3cc820963a5ceda6b7"
+    },
+    {
+      "file": "V4/05_Gallery_ProductHunt_BetaList_Uneed_AlternativeTo/actiqo_gallery_01_hero_1270x760.jpg",
+      "bytes": 173769,
+      "sha256": "a26f8c093bb585d83a6e2077379dae884a2637c756a744e0dbaaf24c2b1103a0",
+      "image": "1270x760"
+    },
+    {
+      "file": "V4/05_Gallery_ProductHunt_BetaList_Uneed_AlternativeTo/actiqo_gallery_01_hero_1270x760.png",
+      "bytes": 247859,
+      "sha256": "a07ed4c881e03349b082a0e79a3a24feffeedf3f47ad62f6a84186ff3f9697a6",
+      "image": "1270x760"
+    },
+    {
+      "file": "V4/05_Gallery_ProductHunt_BetaList_Uneed_AlternativeTo/actiqo_gallery_02_game_plan_1270x760.jpg",
+      "bytes": 146916,
+      "sha256": "9531369c1e0e872527fa7efda181a0de3f8d1bb8fa0e6492d3af3465bc229f62",
+      "image": "1270x760"
+    },
+    {
+      "file": "V4/05_Gallery_ProductHunt_BetaList_Uneed_AlternativeTo/actiqo_gallery_02_game_plan_1270x760.png",
+      "bytes": 215910,
+      "sha256": "4db7c58b512f75870b7a7ef2181063067c61e4eb1c69de7f58fc22a987ecd234",
+      "image": "1270x760"
+    },
+    {
+      "file": "V4/05_Gallery_ProductHunt_BetaList_Uneed_AlternativeTo/actiqo_gallery_03_family_1270x760.jpg",
+      "bytes": 147311,
+      "sha256": "ba36664768d096705ae8711ede55fbf1be1e475520ddead7e5a423bf1f99d22e",
+      "image": "1270x760"
+    },
+    {
+      "file": "V4/05_Gallery_ProductHunt_BetaList_Uneed_AlternativeTo/actiqo_gallery_03_family_1270x760.png",
+      "bytes": 204593,
+      "sha256": "8c8b997ee953ebe5f19c3016b81e13e1e4d8511f264f58ca28ad5d29691c75ee",
+      "image": "1270x760"
+    },
+    {
+      "file": "V4/05_Gallery_ProductHunt_BetaList_Uneed_AlternativeTo/actiqo_gallery_04_week_1270x760.jpg",
+      "bytes": 133299,
+      "sha256": "daa80b2e297041272f5735e009426782e9b10bbc81c69d06c4d36a1427ec8911",
+      "image": "1270x760"
+    },
+    {
+      "file": "V4/05_Gallery_ProductHunt_BetaList_Uneed_AlternativeTo/actiqo_gallery_04_week_1270x760.png",
+      "bytes": 164642,
+      "sha256": "cd06678de1ab5a89f56dea2281d2f135a4632a953fd8baebe76afb6ad478e24e",
+      "image": "1270x760"
+    },
+    {
+      "file": "V4/05_Gallery_ProductHunt_BetaList_Uneed_AlternativeTo/actiqo_gallery_05_insights_1270x760.jpg",
+      "bytes": 182380,
+      "sha256": "98607cb63f846146751cac3a88c20a3bbb361705fc3cab35f01e204928e9feea",
+      "image": "1270x760"
+    },
+    {
+      "file": "V4/05_Gallery_ProductHunt_BetaList_Uneed_AlternativeTo/actiqo_gallery_05_insights_1270x760.png",
+      "bytes": 265513,
+      "sha256": "d57fca059e8e852f6bd5a2135fff38dbd56863990f3ac6d4c9257a911637813f",
+      "image": "1270x760"
+    },
+    {
+      "file": "V4/05_Gallery_ProductHunt_BetaList_Uneed_AlternativeTo/actiqo_gallery_06_cta_1270x760.jpg",
+      "bytes": 167795,
+      "sha256": "271d9eb7071ad07cf29041955185dfcce0f718c64945924623a3a8f9bcdee192",
+      "image": "1270x760"
+    },
+    {
+      "file": "V4/05_Gallery_ProductHunt_BetaList_Uneed_AlternativeTo/actiqo_gallery_06_cta_1270x760.png",
+      "bytes": 234403,
+      "sha256": "02e5bdcab6224b3a5b70849239d042d6697c2dc20034d7121fd849c6f282cdee",
+      "image": "1270x760"
+    },
+    {
+      "file": "V4/05_Gallery_ProductHunt_BetaList_Uneed_AlternativeTo/actiqo_gallery_contact_sheet.png",
+      "bytes": 1418485,
+      "sha256": "412b86252dcf61b586536a78b363f2bdf131a78edd70993c2ac07671769da4ac",
+      "image": "2400x2490"
+    },
+    {
+      "file": "V4/06_Subtitles/ACTIQO_D05_Its447_15s.en.srt",
+      "bytes": 322,
+      "sha256": "fb6ed419b0cb4221edb69a0aa62a189ce03a1dba809d806c86646783ebaa9147"
+    },
+    {
+      "file": "V4/06_Subtitles/ACTIQO_D05_Its447_30s.en.srt",
+      "bytes": 584,
+      "sha256": "2a7261997e51fc899048f71bedd16558df5b3afce0c30ef62889c6eddb38f177"
+    },
+    {
+      "file": "V4/06_Subtitles/ACTIQO_D05_Its447_46s.en.srt",
+      "bytes": 879,
+      "sha256": "a0c22c06e9fd6d562540c0f5228d5597c9c43ccf116a28550f564e18234637e2"
+    },
+    {
+      "file": "V4/06_Subtitles/ACTIQO_D05_Its447_6s.en.srt",
+      "bytes": 68,
+      "sha256": "33808e6f45736ab9a8ca023978b928e53eec208af5cc5d853ad1cda92be8b503"
+    },
+    {
+      "file": "V4_DISTRIBUTION.md",
+      "bytes": 3451,
+      "sha256": "c5aed0dada6617be27e8de1a531b7898c73e342f58493bff379ff098eac385e1"
+    },
+    {
+      "file": "organize_v2.sh",
+      "bytes": 1382,
+      "sha256": "427493cd81a0eee19021387f805780d5b1c51e70c90e9f9872b3ae7e1795a80b"
+    },
+    {
+      "file": "organize_v4.sh",
+      "bytes": 1866,
+      "sha256": "b37b6889fb65e1189aec4308ee2efd382148bed7cddc5eaf05313c2207dfd898"
     },
     {
       "file": "package.sh",
-      "bytes": 1937,
-      "sha256": "c04d9ae496f68cf9ee9b7beeac38dc23613c6f4ed682ada310dc9df12bc8d115"
+      "bytes": 1524,
+      "sha256": "a9cebe2262ec9f98be479eb91d290f83adf15409eb78246ffe43222c65b9242a"
     },
     {
       "file": "qa/QA_REVIEW.md",
@@ -270,9 +710,14 @@
       "sha256": "f24dd0559f87653ecc0bb97e5c7018f75fab0ecd9025082b45c396290c9e2b43"
     },
     {
+      "file": "qa/QA_TECH_V4.md",
+      "bytes": 2448,
+      "sha256": "5d83af33dc211530682ce70493dd1455f337ca0584701daa0328796032fbd5fa"
+    },
+    {
       "file": "qa/qa.mjs",
-      "bytes": 2555,
-      "sha256": "aed2a6fd446590b0f5715df20199bb56f34b8c98fcc9c831d6b22db2f9498094"
+      "bytes": 2755,
+      "sha256": "5a36624498a23d181d42b2f9b18fb4cc23f59b37aec2e9e50ceb02ef895474a5"
     },
     {
       "file": "qa/sheets/ACTIQO_D05_Its447_15s_9x16_hookA.jpg",
@@ -368,6 +813,114 @@
       "file": "qa/sheets/ACTIQO_D05_Its447_6s_9x16_hookA.jpg",
       "bytes": 60066,
       "sha256": "d9d4e549387760e26534e8f70576156c7fc8df6f1cc477fc8adb3a745ef4c636",
+      "image": "1620x480"
+    },
+    {
+      "file": "qa/sheets_V4/ACTIQO_D05_Its447_15s_9x16_hookA_v4.jpg",
+      "bytes": 66712,
+      "sha256": "89a6139d1a6b43fa1df8fb222ebb3a8b4a0fc8db4619d81b06c7fe56d76e3787",
+      "image": "1620x480"
+    },
+    {
+      "file": "qa/sheets_V4/ACTIQO_D05_Its447_15s_9x16_hookB_v4.jpg",
+      "bytes": 67207,
+      "sha256": "04199f63db9846c30fd803e26794d90bb914a01a5e5ba2f2fedccf22baa2ca57",
+      "image": "1620x480"
+    },
+    {
+      "file": "qa/sheets_V4/ACTIQO_D05_Its447_15s_9x16_hookC_v4.jpg",
+      "bytes": 67307,
+      "sha256": "eaee9101467fc1fb7392733833d061cb802cfe65c64522c50139a7fc2e5fa7dd",
+      "image": "1620x480"
+    },
+    {
+      "file": "qa/sheets_V4/ACTIQO_D05_Its447_30s_16x9_hookA_v4.jpg",
+      "bytes": 90495,
+      "sha256": "2600f67e0d6c5e33625169139f388bed818e201854f23d8c3d1079ca3d6fb614",
+      "image": "3840x270"
+    },
+    {
+      "file": "qa/sheets_V4/ACTIQO_D05_Its447_30s_9x16_hookA_v4.jpg",
+      "bytes": 88834,
+      "sha256": "287199776adaccfadc74503e16c70689f3fc13c7042f934c02b5b341f7fdf8e6",
+      "image": "2160x480"
+    },
+    {
+      "file": "qa/sheets_V4/ACTIQO_D05_Its447_30s_9x16_hookB_v4.jpg",
+      "bytes": 89313,
+      "sha256": "a8343c1ad81b481ea2404e3437374eb346530384cc834f6c67fd6f84ddf79675",
+      "image": "2160x480"
+    },
+    {
+      "file": "qa/sheets_V4/ACTIQO_D05_Its447_30s_9x16_hookC_v4.jpg",
+      "bytes": 89540,
+      "sha256": "110ad7e654a4773bf650bcbc6ed2390008000899e81c4df200c6bc222fdacefa",
+      "image": "2160x480"
+    },
+    {
+      "file": "qa/sheets_V4/ACTIQO_D05_Its447_46s_16x9_hookA_clean_musicfree_v4.jpg",
+      "bytes": 114712,
+      "sha256": "182631fc9edfca8d62de8680f17e46ff325124d7710d0fd92f068699bd01f6a1",
+      "image": "5280x270"
+    },
+    {
+      "file": "qa/sheets_V4/ACTIQO_D05_Its447_46s_16x9_hookA_clean_v4.jpg",
+      "bytes": 114712,
+      "sha256": "182631fc9edfca8d62de8680f17e46ff325124d7710d0fd92f068699bd01f6a1",
+      "image": "5280x270"
+    },
+    {
+      "file": "qa/sheets_V4/ACTIQO_D05_Its447_46s_16x9_hookA_musicfree_v4.jpg",
+      "bytes": 121362,
+      "sha256": "e34bc25119be235446e79bb2e1f2c6f349ec0bd11ca10c4daed0c1d11bee565a",
+      "image": "5280x270"
+    },
+    {
+      "file": "qa/sheets_V4/ACTIQO_D05_Its447_46s_16x9_hookA_v4.jpg",
+      "bytes": 121362,
+      "sha256": "e34bc25119be235446e79bb2e1f2c6f349ec0bd11ca10c4daed0c1d11bee565a",
+      "image": "5280x270"
+    },
+    {
+      "file": "qa/sheets_V4/ACTIQO_D05_Its447_46s_9x16_hookA_clean_musicfree_v4.jpg",
+      "bytes": 105005,
+      "sha256": "223a06f522cb4129ee8d251942febf3224ab79e25a74c32086ba078a0faef2f6",
+      "image": "2970x480"
+    },
+    {
+      "file": "qa/sheets_V4/ACTIQO_D05_Its447_46s_9x16_hookA_clean_v4.jpg",
+      "bytes": 105005,
+      "sha256": "223a06f522cb4129ee8d251942febf3224ab79e25a74c32086ba078a0faef2f6",
+      "image": "2970x480"
+    },
+    {
+      "file": "qa/sheets_V4/ACTIQO_D05_Its447_46s_9x16_hookA_musicfree_v4.jpg",
+      "bytes": 112759,
+      "sha256": "5acda647eae1317aa9e9acb1c2dfeebb6e060b705671ced6bcd7bd97261abf36",
+      "image": "2970x480"
+    },
+    {
+      "file": "qa/sheets_V4/ACTIQO_D05_Its447_46s_9x16_hookA_social_musicfree_v4.jpg",
+      "bytes": 109438,
+      "sha256": "f1f333e3d90b40fccbe2689a300b9f6e703f361d7aa264bf3afaf9d53707eb08",
+      "image": "2970x480"
+    },
+    {
+      "file": "qa/sheets_V4/ACTIQO_D05_Its447_46s_9x16_hookA_social_v4.jpg",
+      "bytes": 109438,
+      "sha256": "f1f333e3d90b40fccbe2689a300b9f6e703f361d7aa264bf3afaf9d53707eb08",
+      "image": "2970x480"
+    },
+    {
+      "file": "qa/sheets_V4/ACTIQO_D05_Its447_46s_9x16_hookA_v4.jpg",
+      "bytes": 112759,
+      "sha256": "5acda647eae1317aa9e9acb1c2dfeebb6e060b705671ced6bcd7bd97261abf36",
+      "image": "2970x480"
+    },
+    {
+      "file": "qa/sheets_V4/ACTIQO_D05_Its447_6s_9x16_hookA_v4.jpg",
+      "bytes": 62318,
+      "sha256": "b5518ca8e169d1187e4b56b00b9ef8b530cb11dec28d3f6b7bcc3942892fcc7c",
       "image": "1620x480"
     },
     {
@@ -569,9 +1122,14 @@
       "true_peak_dbtp": -2
     },
     {
+      "file": "video/README_V1_ARCHIVE.md",
+      "bytes": 523,
+      "sha256": "729b6b312d0554053c5fb2de39cae6449605b887785d96d1e661c5ad971c458e"
+    },
+    {
       "file": "youtube/YOUTUBE_METADATA.md",
-      "bytes": 1862,
-      "sha256": "5047d457e1f977e2146e1875e49a91571f565efdb7cdf9ebd5414e017e69c996"
+      "bytes": 2371,
+      "sha256": "00d963262ba24435ec1e68ff22ccccac04e40582a91e2e3cc820963a5ceda6b7"
     }
   ]
 }

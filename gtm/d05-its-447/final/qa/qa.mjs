@@ -5,7 +5,7 @@ import { readdirSync, writeFileSync, mkdirSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-const Q = dirname(fileURLToPath(import.meta.url)); const V = join(Q, '../video'); const SH = join(Q, 'sheets'); mkdirSync(SH, { recursive: true });
+const Q = dirname(fileURLToPath(import.meta.url)); const V = process.argv[2] ? join(Q, '..', process.argv[2]) : join(Q, '../video'); const TAG = process.argv[3] ?? ''; const SH = join(Q, 'sheets' + (TAG ? '_' + TAG : '')); mkdirSync(SH, { recursive: true });
 const run = (c) => execFileSync('bash', ['-c', c]).toString();
 const EXPECT = { '46s': 45.66, '30s': 30.0, '15s': 15.0, '6s': 6.0 };
 const rows = [];
@@ -19,6 +19,6 @@ for (const f of readdirSync(V).filter((x) => x.endsWith('.mp4')).sort()) {
   run(`ffmpeg -nostdin -v error -y -i "${p}" -vf "fps=${(n / dur).toFixed(4)},scale=${vert ? '-1:480' : '480:-1'},tile=${n}x1" -frames:v 1 "${join(SH, f.replace('.mp4', '.jpg'))}"`);
   rows.push(`| \`${f}\` | ${v.width}×${v.height} @${v.r_frame_rate} | ${dur} (exp ${EXPECT[len]}) | ${I} | ${TP} | ${av.toFixed(3)} | ${ok ? '✅' : '❌'} |`);
 }
-const md = ['# D05 · technical QA (generated)', '', 'Targets: exact cut length ±0.05 s · 30 fps · −14 ±1 LUFS · true peak ≤ −1.0 dBTP · audio/video length match < 0.05 s.', '',
+const md = [`# D05 · technical QA${TAG ? ' · ' + TAG : ' · V1'} (generated) — ${process.argv[2] ?? 'video'}`, '', 'Targets: exact cut length ±0.05 s · 30 fps · −14 ±1 LUFS · true peak ≤ −1.0 dBTP · audio/video length match < 0.05 s.', '',
   '| File | Picture | Duration s | LUFS | True peak dBTP | A/V Δ s | Pass |', '|---|---|---|---|---|---|---|', ...rows, '', `Frame sheets: \`final/qa/sheets/\`.`].join('\n');
-writeFileSync(join(Q, 'QA_TECH.md'), md + '\n'); console.log(md);
+writeFileSync(join(Q, `QA_TECH${TAG ? '_' + TAG : ''}.md`), md + '\n'); console.log(md);
