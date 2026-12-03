@@ -1,0 +1,38 @@
+{
+  "Jessica": {
+    "duration_s": 8.88,
+    "f0_median_hz": 211,
+    "pitch_spread_st_p10_p90": 16.9,
+    "pitch_sd_st": 6.34,
+    "pitch_jumpiness_st_per_10ms": 0.812,
+    "loudness_spread_db_p10_p90": 11.7,
+    "line1_s": 2.08,
+    "beat_after_right_s": 0.59,
+    "line2_wps": 2.01,
+    "pause_apparently_to_were_s": 0.44
+  },
+  "Laura": {
+    "duration_s": 8.88,
+    "f0_median_hz": 207,
+    "pitch_spread_st_p10_p90": 14,
+    "pitch_sd_st": 5.74,
+    "pitch_jumpiness_st_per_10ms": 0.764,
+    "loudness_spread_db_p10_p90": 11.3,
+    "line1_s": 2,
+    "beat_after_right_s": 0.75,
+    "line2_wps": 2.04,
+    "pause_apparently_to_were_s": 0.44
+  },
+  "Matilda": {
+    "duration_s": 9.2,
+    "f0_median_hz": 198,
+    "pitch_spread_st_p10_p90": 13.1,
+    "pitch_sd_st": 5.54,
+    "pitch_jumpiness_st_per_10ms": 0.441,
+    "loudness_spread_db_p10_p90": 12.6,
+    "line1_s": 2,
+    "beat_after_right_s": 0.75,
+    "line2_wps": 1.93,
+    "pause_apparently_to_were_s": 0.52
+  }
+}

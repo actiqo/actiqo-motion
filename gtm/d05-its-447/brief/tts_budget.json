@@ -1,0 +1,8 @@
+{
+  "production": "d05-its-447",
+  "note": "Owner-approved 2026-12-03: Alex voice auditions only (~$0.03). Narration (Sarah) and final reads need a later approval. Counts toward the $6.50 production cap.",
+  "endpoint": "elevenlabs/tts/eleven-v4",
+  "usd_per_1k_chars": 0.08,
+  "cap_usd": 0.035,
+  "stability": 0.4
+}

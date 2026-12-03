@@ -1,18 +1,20 @@
 {
   "shot": "S1",
-  "status": "STATUS: DRAFT at P1 (2026-12-03). NOT APPROVED. Dry-run only until the owner approves the D05 budget and this shot.",
-  "use": "16:9 hero 0.0–4.0 s: \"Wait. You're picking her up, right?\" (TTS + one lip-sync pass) / partner on speaker \"I thought you were.\" / her silent realisation beat.",
+  "status": "S1 keyframe v02 cleanup edit APPROVED by owner 2026-12-03 ($0.15). Motion NOT approved.",
+  "use": "16:9 hero 0.0\u20134.0 s: \"Wait. You're picking her up, right?\" (TTS + one lip-sync pass) / partner on speaker \"I thought you were.\" / her silent realisation beat.",
   "keyframe": {
     "endpoint": "fal-ai/nano-banana-pro/edit",
-    "reference": "references/casting/d01_alex_keyframe_v01_REUSED.png",
-    "out": "references/keyframes/d05_s1_kitchen_16x9_v01.png",
+    "reference": "references/keyframes/d05_s1_kitchen_16x9_v01.png",
+    "out": "references/keyframes/d05_s1_kitchen_16x9_v03.png",
+    "note": "v02 = owner-approved cleanup edit of v01 (2026-12-03): remove brand/logo/text issues only; preserve everything else. Motion source = v03 (pending owner approval of v03). Re-running this keyframe block writes v04, never overwrites.",
     "input": {
       "aspect_ratio": "16:9",
       "resolution": "2K",
       "output_format": "png",
       "num_images": 1,
-      "prompt": "Create a new photorealistic horizontal 16:9 photograph of THE SAME WOMAN as in the reference image. Preserve her exact facial identity: face shape, eyes, nose, natural skin texture, light-brown hair loosely tied back, minimal makeup, natural real-mom proportions (not a model, not influencer-polished). Same wardrobe: oatmeal knit crew-neck sweater over a plain white tee, blue jeans. Scene: the kitchen of the same ordinary Midwestern suburban home as in the reference: honey-oak kitchen cabinets and oak window trim, warm beige walls, lived-in but uncluttered. She stands behind the kitchen counter, framed from the waist up, slightly left of centre, an open laptop on the counter turned away from camera so its screen is never visible. A smartphone lies flat on the counter near her right hand, screen dark with a soft reflection, nothing readable, as if on speakerphone. Around her, the ordinary clutter of two kids' afternoons: a pair of youth soccer cleats and shin guards at the counter edge, a small pastel dance bag on a stool, a lunchbox, a water bottle. She has just stopped typing, one hand still resting beside the laptop, and turns her head toward the phone, eyebrows just lifting, lips parted as she starts to speak: a believable, understated moment of sudden doubt, not panic, not comedy mugging. Camera at chest height, roughly 35mm, moderate depth of field, background readable and gently soft. Keep the lower fifth of the frame calm. Late-afternoon natural daylight from a window on the left, warm colour temperature around 4500K, soft realistic shadows. Premium consumer-tech commercial cinematography, true to life, not glossy stock, not an obvious AI render. No text anywhere, no logos, no brand marks, no labels, no watermark, no readable screens, no other people."
-    }
+      "prompt": "Edit the reference photograph. Make ONLY these four changes and keep every other pixel as close to the original as possible: (1) the black soccer cleats on the counter: remove the white swoosh logo and any lettering, so they are plain black unbranded cleats with the same shape, laces, sole and lime-green sole colour; (2) the laptop lid: remove the logo so the lid is a plain, uniform grey aluminium surface with no mark of any kind; (3) the two white shin guards: remove all printed text and lettering, leaving plain white shin guards with their vent holes and black straps; (4) the microwave above the stove: make its display panel plain dark glass with no digits, numbers or symbols. Do NOT change anything else: same woman with the exact same face, identity, expression, eyes, hair, oatmeal sweater, pose and hands; same kitchen, cabinets, walls, window light, colours, lighting, shadows, framing, crop, camera angle and depth of field; same phone (screen dark), laptop position, dance bag, stool, lunchbox, water bottle, fridge and every other prop. Photorealistic, identical style. No text, logos, labels or watermark anywhere."
+    },
+    "result": "v02 (fal, $0.15): swoosh, shin-guard text, microwave digits removed; laptop logo remained. v03 = v02 + local delogo of the lid mark only ($0; 8,609 px in an 88x100 box, 0 px elsewhere)."
   },
   "video": {
     "draft_endpoint": "fal-ai/veo3.1/fast/image-to-video",
@@ -32,5 +34,18 @@
     "hands natural, no extra fingers",
     "realisation beat reads without sound",
     "no logos on cleats/bags"
-  ]
+  ],
+  "keyframe_v01_generation": {
+    "endpoint": "fal-ai/nano-banana-pro/edit",
+    "reference": "references/casting/d01_alex_keyframe_v01_REUSED.png",
+    "out": "references/keyframes/d05_s1_kitchen_16x9_v01.png",
+    "input": {
+      "aspect_ratio": "16:9",
+      "resolution": "2K",
+      "output_format": "png",
+      "num_images": 1,
+      "prompt": "Create a new photorealistic horizontal 16:9 photograph of THE SAME WOMAN as in the reference image. Preserve her exact facial identity: face shape, eyes, nose, natural skin texture, light-brown hair loosely tied back, minimal makeup, natural real-mom proportions (not a model, not influencer-polished). Same wardrobe: oatmeal knit crew-neck sweater over a plain white tee, blue jeans. Scene: the kitchen of the same ordinary Midwestern suburban home as in the reference: honey-oak kitchen cabinets and oak window trim, warm beige walls, lived-in but uncluttered. She stands behind the kitchen counter, framed from the waist up, slightly left of centre, an open laptop on the counter turned away from camera so its screen is never visible. A smartphone lies flat on the counter near her right hand, screen dark with a soft reflection, nothing readable, as if on speakerphone. Around her, the ordinary clutter of two kids' afternoons: a pair of youth soccer cleats and shin guards at the counter edge, a small pastel dance bag on a stool, a lunchbox, a water bottle. She has just stopped typing, one hand still resting beside the laptop, and turns her head toward the phone, eyebrows just lifting, lips parted as she starts to speak: a believable, understated moment of sudden doubt, not panic, not comedy mugging. Camera at chest height, roughly 35mm, moderate depth of field, background readable and gently soft. Keep the lower fifth of the frame calm. Late-afternoon natural daylight from a window on the left, warm colour temperature around 4500K, soft realistic shadows. Premium consumer-tech commercial cinematography, true to life, not glossy stock, not an obvious AI render. No text anywhere, no logos, no brand marks, no labels, no watermark, no readable screens, no other people."
+    },
+    "result": "references/keyframes/d05_s1_kitchen_16x9_v01.png (fal 01a23c\u2026, $0.15) \u2014 identity/set approved; brand marks blocked"
+  }
 }

@@ -1,0 +1,25 @@
+{
+  "ts": "2026-12-03T17:59:21.673Z",
+  "production": "d05-its-447",
+  "shot": "s1",
+  "kind": "keyframe",
+  "endpoint": "fal-ai/nano-banana-pro/edit",
+  "est_usd": 0.15,
+  "prompt_sha": "832a983cfe5e",
+  "status": "completed",
+  "request_id": "01a23d0f-994c-78e2-a77f-549e6ab94679",
+  "prompt_file": "s1_kitchen_hook.json",
+  "input": {
+    "aspect_ratio": "16:9",
+    "resolution": "2K",
+    "output_format": "png",
+    "num_images": 1,
+    "prompt": "Edit the reference photograph. Make ONLY these four changes and keep every other pixel as close to the original as possible: (1) the black soccer cleats on the counter: remove the white swoosh logo and any lettering, so they are plain black unbranded cleats with the same shape, laces, sole and lime-green sole colour; (2) the laptop lid: remove the logo so the lid is a plain, uniform grey aluminium surface with no mark of any kind; (3) the two white shin guards: remove all printed text and lettering, leaving plain white shin guards with their vent holes and black straps; (4) the microwave above the stove: make its display panel plain dark glass with no digits, numbers or symbols. Do NOT change anything else: same woman with the exact same face, identity, expression, eyes, hair, oatmeal sweater, pose and hands; same kitchen, cabinets, walls, window light, colours, lighting, shadows, framing, crop, camera angle and depth of field; same phone (screen dark), laptop position, dance bag, stool, lunchbox, water bottle, fridge and every other prop. Photorealistic, identical style. No text, logos, labels or watermark anywhere.",
+    "image_urls": [
+      "<8064538 chars of image data>"
+    ]
+  },
+  "seed": null,
+  "description": "",
+  "output": "references/keyframes/d05_s1_kitchen_16x9_v02.png"
+}

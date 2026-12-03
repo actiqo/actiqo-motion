@@ -52,6 +52,8 @@ gtm/*/ui/capture/
 gtm/*/audio/assets/
 # D01 final real-UI capture assets ARE kept (reviewed finals, not raw)
 !gtm/d01-pickup/ui/capture/
+# D05 reviewed real-UI capture finals (H.264 takes, stills, beats) ARE kept; lossless sources stay local
+!gtm/d05-its-447/ui/capture/
 gtm/d01-pickup/edit/assets/
 gtm/*/edit/renders/
 gtm/*/edit/sound/out/

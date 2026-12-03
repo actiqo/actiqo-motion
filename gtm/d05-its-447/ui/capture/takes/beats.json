@@ -1,0 +1,42 @@
+{
+ "checkin": {
+  "activity": 0.601,
+  "ciTap": 3.279,
+  "sheet": 3.282,
+  "attended": 5.239,
+  "lovedIt": 6.384,
+  "high": 7.317,
+  "saveTap": 8.902,
+  "end": 13.015
+ },
+ "home": {
+  "home": 0.601,
+  "scrollWeek": 5.787,
+  "week": 6.9,
+  "top": 12.017,
+  "end": 13.517
+ },
+ "insights": {
+  "read": 0.601,
+  "more": 6.816,
+  "costs": 13.937,
+  "byActivity": 19.666,
+  "end": 23.274
+ },
+ "gameplan": {
+  "gpBefore": 0.602,
+  "assignTap": 4.709,
+  "picker": 4.759,
+  "jordan": 6.695,
+  "saveTap": 8.047,
+  "gpAfter": 14.361,
+  "prep": 18.574,
+  "packed:Water bottle": 20.913,
+  "packed:Shin guards": 21.896,
+  "packed:Orange slices": 22.879,
+  "assignments": 26.161,
+  "gpFinal": 29.492,
+  "end": 33.089,
+  "_note": "reconstructed from the recorder log (run crashed in the following take before writing beats.json)"
+ }
+}

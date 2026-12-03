@@ -1,0 +1,8 @@
+{
+  "derived_from": "references/keyframes/d05_s1_kitchen_16x9_v02.png",
+  "operation": "ffmpeg delogo=x=2028:y=1066:w=88:h=100 (local interpolation from the region border; no generation, no cost)",
+  "reason": "The approved v02 cleanup edit (fal nano-banana-pro/edit) removed the cleat swoosh, shin-guard text and microwave digits but left the laptop-lid logo. Removed locally instead of a second paid call.",
+  "scope": "Only pixels inside the 88x100 box changed (verified pixel diff). Physical prop only; no ACTIQO UI involved.",
+  "date": "2026-12-03",
+  "cost_usd": 0
+}
